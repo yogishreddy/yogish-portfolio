@@ -20,8 +20,8 @@ ANSWERS = [
     ),
     (
         ("what has yogish built with ai", "what ai projects has yogish built", "what ai projects is yogish currently building"),
-        "Yogish built the AI Portfolio Agent on this site. It uses Next.js, FastAPI and Gemini, with retrieval from a portfolio knowledge base, follow-up context and streamed responses. His AI SRE Platform is in early development. The local Jenkins setup and build experiments are in place, and the incident investigation agent is planned. GraphicCore AI is at the concept stage.",
-        ("project-ai-portfolio", "project-ai-sre", "project-graphiccore"),
+        "Yogish built the AI Portfolio Agent on this site. It uses Next.js, FastAPI and Gemini, with retrieval from a portfolio knowledge base, follow-up context and streamed responses. His AI SRE Platform is in early development. The local Jenkins setup and build experiments are in place, and the incident investigation agent is planned.",
+        ("project-ai-portfolio", "project-ai-sre"),
     ),
     (
         ("what has yogish implemented in his ai sre project", "what is the status of the ai sre project", "is the ai sre agent deployed"),
@@ -30,7 +30,7 @@ ANSWERS = [
     ),
     (
         ("what certifications does yogish have", "what certifications does he have", "what are yogish s certifications"),
-        "Yogish holds Google Cloud Professional Data Engineer, Google Cloud Professional Machine Learning Engineer and GitHub Copilot certifications. His portfolio also lists Accenture’s People Leadership Credential (Level 1) and Microsoft Technology Associate (MTA).",
+        "Yogish holds Google Cloud Professional Data Engineer, Google Cloud Professional Machine Learning Engineer and GitHub Copilot certifications.",
         ("certifications",),
     ),
 ]

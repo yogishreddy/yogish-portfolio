@@ -53,7 +53,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .work-grid p, .project p, .credentials dd, .credentials li, .credentials ul + p { color: var(--muted); margin-top: .55rem; }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
 .project, .chat { border: 1px solid var(--line); border-radius: 1.1rem; background: var(--panel); padding: clamp(1.1rem, 3vw, 1.75rem); }
-.project.featured { grid-column: 1 / -1; border-color: #426653; background: linear-gradient(120deg, #1b382e, var(--panel) 75%); }
+.project.featured { border-color: #426653; background: linear-gradient(120deg, #1b382e, var(--panel) 75%); }
 .featured > p { max-width: 42rem; }
 .project .status { color: var(--accent); font-size: .875rem; margin: 0 0 .45rem; }
 .project .stack { font-size: .9rem; margin-top: 1rem; }
@@ -85,6 +85,7 @@ button:disabled { opacity: .58; cursor: default; }
 .footer h2 { font-size: 1.4rem; }
 .footer p { color: var(--muted); }
 @media (max-width: 48rem) {
+  .projects { grid-template-columns: 1fr; }
   .hero, .credentials, .ai-section { grid-template-columns: 1fr; }
   .work-grid { grid-template-columns: 1fr; }
   .hero { padding-block: 3.4rem; }
@@ -92,7 +93,6 @@ button:disabled { opacity: .58; cursor: default; }
 @media (max-width: 32rem) {
   .wrap { width: calc(100% - 2rem); }
   .nav { align-items: flex-start; flex-direction: column; padding: .65rem 0; gap: .45rem; }
-  .projects { grid-template-columns: 1fr; }
   .composer { flex-wrap: wrap; }
   .composer input { flex-basis: 100%; }
   .footer-inner { align-items: start; flex-direction: column; }

@@ -61,7 +61,7 @@ export default function Home() {
 
         <section className="section" id="projects" aria-labelledby="projects-title">
           <p className="eyebrow">Selected projects</p>
-          <h2 id="projects-title">From CI/CD to AI applications</h2>
+          <h2 id="projects-title">Projects in DevOps &amp; AI</h2>
           <div className="projects">
             <article className="project featured">
               <p className="status">Live MVP</p>
@@ -75,12 +75,6 @@ export default function Home() {
               <h3>AI SRE Platform</h3>
               <p>I’ve set up a local Jenkins environment, tested builds and experimented with Docker images and SonarQube. The planned agent will investigate CI/CD failures and gather evidence for operators.</p>
               <p className="stack">Jenkins · Docker · SonarQube</p>
-            </article>
-            <article className="project">
-              <p className="status">Completed team project</p>
-              <h3>Wireless sensor routing</h3>
-              <p>I contributed to the Python implementation of Grey Wolf Optimization in a simulator that searches for paths through active sensors.</p>
-              <p className="stack">Python · Network simulation</p>
             </article>
           </div>
         </section>
