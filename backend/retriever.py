@@ -111,22 +111,6 @@ def embed_query(query):
 # Retrieve relevant documents
 # --------------------------------------------------
 
-PORTFOLIO_DOCUMENTS = {
-    "profile",
-    "career-direction",
-    "education",
-    "experience-accenture",
-    "accenture-responsibilities",
-    "skills-cloud",
-    "skills-devops",
-    "skills-programming",
-    "skills-ai",
-    "project-ai-portfolio",
-    "project-ai-sre",
-    "certifications",
-}
-
-
 def retrieve(query, top_k=3):
     query_category = infer_query_category(query)
     query_embedding = embed_query(query)
@@ -134,7 +118,7 @@ def retrieve(query, top_k=3):
     results = []
 
     for document in index:
-        if document["id"] not in PORTFOLIO_DOCUMENTS:
+        if document["category"] == "interests":
             continue
 
         similarity = cosine_similarity(

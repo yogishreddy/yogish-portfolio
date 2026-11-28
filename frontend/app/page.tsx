@@ -64,6 +64,12 @@ export default function Home() {
           <h2 id="projects-title">Projects in DevOps &amp; AI</h2>
           <div className="projects">
             <article className="project featured">
+              <p className="status">Completed desktop application</p>
+              <h3>Violet Companion</h3>
+              <p>I built a desktop companion that accepts speech or text. Groq Whisper transcribes the speaker, Gemini handles conversation, and Kokoro-82M synthesizes the reply locally. The React interface renders a VRM avatar inside a native Tauri app.</p>
+              <p className="stack">Rust · Tauri v2 · React · TypeScript · Three-VRM · Gemini Live</p>
+            </article>
+            <article className="project">
               <p className="status">Live MVP</p>
               <h3>AI Portfolio Agent</h3>
               <p>I built this assistant with Next.js and FastAPI. For open-ended questions, it uses Gemini embeddings to find relevant profile documents, streams the answer and shows which sources it consulted.</p>
@@ -71,10 +77,10 @@ export default function Home() {
               <div className="project-links"><a href="#ai">Try the assistant</a><a href="https://github.com/yogishreddy/yogish-portfolio">Source on GitHub</a></div>
             </article>
             <article className="project">
-              <p className="status">Early prototype</p>
-              <h3>AI SRE Platform</h3>
-              <p>I’ve set up a local Jenkins environment, tested builds and experimented with Docker images and SonarQube. The planned agent will investigate CI/CD failures and gather evidence for operators.</p>
-              <p className="stack">Jenkins · Docker · SonarQube</p>
+              <p className="status">Completed cloud demo</p>
+              <h3>Serverless data pipeline</h3>
+              <p>I built an event-driven AWS pipeline that ingests files in S3, processes events with Lambda and transforms data with Glue. Athena makes the prepared data queryable with SQL.</p>
+              <p className="stack">Amazon S3 · AWS Lambda · AWS Glue · Amazon Athena</p>
             </article>
           </div>
         </section>
@@ -109,7 +115,7 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-inner">
           <div><h2>Get in touch</h2><p>Yogish Reddy Dwarampudi</p></div>
-          <div className="actions"><a href="mailto:yogishreddy2002@gmail.com">Email</a><a href="https://github.com/yogishreddy">GitHub</a></div>
+          <div className="actions"><a href="mailto:yogishreddy2002@gmail.com">Email</a><a href="https://www.linkedin.com/in/yogishreddy">LinkedIn</a><a href="https://github.com/yogishreddy">GitHub</a></div>
         </div>
       </footer>
     </>
