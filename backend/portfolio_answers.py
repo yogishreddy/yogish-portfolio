@@ -37,8 +37,8 @@ ANSWERS = [
     ),
     (
         ("what has yogish built with ai", "what ai projects has yogish built", "what ai projects is yogish currently building"),
-        "Yogish completed Violet Companion, a Rust and Tauri desktop application combining Gemini conversation, Whisper transcription and local Kokoro speech synthesis. He also built the AI Portfolio Agent on this site. It uses Next.js, FastAPI and Gemini, with retrieval from a portfolio knowledge base, follow-up context and streamed responses. His AI SRE Platform is in early development. The local Jenkins setup and build experiments are in place, and the incident investigation agent is planned.",
-        ("Violet Companion", "project-ai-portfolio", "project-ai-sre"),
+        "Yogish completed Violet Companion, a Rust and Tauri desktop application combining Gemini conversation, Whisper transcription and local Kokoro speech synthesis. He implemented Daily Shorts Automation, which combines Python, Edge-TTS, FFmpeg and automated video quality checks. He also built the AI Portfolio Agent on this site. It uses Next.js, FastAPI and Gemini, with retrieval from a portfolio knowledge base, follow-up context and streamed responses. His AI SRE Platform is in early development. The local Jenkins setup and build experiments are in place, and the incident investigation agent is planned.",
+        ("Violet Companion", "Daily Shorts Automation", "project-ai-portfolio", "project-ai-sre"),
     ),
     (
         ("what has yogish implemented in his ai sre project", "what is the status of the ai sre project", "is the ai sre agent deployed"),

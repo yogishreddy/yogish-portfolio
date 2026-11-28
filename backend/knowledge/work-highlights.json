@@ -133,5 +133,24 @@
       "chatbot"
     ],
     "content": "Yogish built and deployed a conversational chatbot using Google Vertex AI. The supplied profile does not specify user adoption or measured performance."
+  },
+  {
+    "title": "Daily Shorts Automation",
+    "terms": [
+      "daily",
+      "shorts",
+      "video",
+      "videos",
+      "media",
+      "ffmpeg",
+      "narration",
+      "tts",
+      "publishing",
+      "youtube",
+      "frames",
+      "animation",
+      "projects"
+    ],
+    "content": "Yogish implemented the core Daily Shorts Automation pipeline in Python. Edge-TTS generates narration, FFmpeg composes the audio and visuals into vertical videos, and automated checks detect black or frozen frames. The project includes GitHub Actions workflows and YouTube Data API v3 publishing integration. GPU animation methods are experimental. No publishing volume or audience metrics have been verified."
   }
 ]

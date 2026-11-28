@@ -77,10 +77,10 @@ export default function Home() {
               <div className="project-links"><a href="#ai">Try the assistant</a><a href="https://github.com/yogishreddy/yogish-portfolio">Source on GitHub</a></div>
             </article>
             <article className="project">
-              <p className="status">Completed cloud demo</p>
-              <h3>Serverless data pipeline</h3>
-              <p>I built an event-driven AWS pipeline that ingests files in S3, processes events with Lambda and transforms data with Glue. Athena makes the prepared data queryable with SQL.</p>
-              <p className="stack">Amazon S3 · AWS Lambda · AWS Glue · Amazon Athena</p>
+              <p className="status">Core pipeline implemented</p>
+              <h3>Daily Shorts Automation</h3>
+              <p>I built a Python pipeline that turns a script into a narrated vertical video. Edge-TTS generates the narration, FFmpeg combines audio and visuals, and frame checks flag black or frozen sequences before publication.</p>
+              <p className="stack">Python · FFmpeg · Edge-TTS · GitHub Actions · YouTube Data API v3</p>
             </article>
           </div>
         </section>
