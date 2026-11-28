@@ -1,548 +1,123 @@
-"use client";
+import PortfolioChat from "./portfolio-chat";
 
-import { useState } from "react";
+const experience = [
+  ["Pipeline reliability", "Troubleshoot failed builds, agent connectivity and workspace issues across managed Jenkins controllers and Windows, Linux and EKS build agents."],
+  ["Python automation", "Write scripts to search Jenkins controller logs for specific patterns and automate vulnerability remediation on build agents."],
+  ["Platform maintenance", "Support CloudBees CI upgrades, plugin validation, Docker image updates and AWS backup and restore activities."],
+];
 
-import { profile } from "../data/profile";
-import { experience } from "../data/experience";
-import { projects } from "../data/projects";
-import { skills } from "../data/skills";
+const credentials = [
+  "Google Cloud Professional Data Engineer",
+  "Google Cloud Professional Machine Learning Engineer",
+  "GitHub Copilot certification",
+];
 
 export default function Home() {
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  type Message = {
-    role: "user" | "assistant";
-    content: string;
-  };
-
-  const [messages, setMessages] = useState<Message[]>([]);
-
-  const [sources, setSources] = useState<
-    { title: string; similarity: number }[]
-  >([]);
-
-  const askAI = async () => {
-    if (!message.trim() || loading) {
-      return;
-    }
-
-    const userMessage = message;
-
-    setLoading(true);
-    setSources([]);
-
-    // Add the user's message immediately.
-    // Add an empty assistant message that will be filled while streaming.
-    setMessages((previous) => [
-      ...previous,
-      {
-        role: "user",
-        content: userMessage,
-      },
-      {
-        role: "assistant",
-        content: "",
-      },
-    ]);
-
-    try {
-      const res = await fetch("https://yogishreddy.onrender.com/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: userMessage,
-          history: messages,
-        }),
-      });
-
-      if (!res.ok) {
-        throw new Error(`Backend returned ${res.status}`);
-      }
-
-      const reader = res.body?.getReader();
-
-      if (!reader) {
-        throw new Error("Streaming is not supported");
-      }
-
-      const decoder = new TextDecoder();
-
-      let buffer = "";
-      let fullResponse = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-
-        if (done) {
-          break;
-        }
-
-        buffer += decoder.decode(value, { stream: true });
-
-        const lines = buffer.split("\n");
-
-        // Keep an incomplete JSON line for the next network chunk.
-        buffer = lines.pop() ?? "";
-
-        for (const line of lines) {
-          if (!line.trim()) {
-            continue;
-          }
-
-          const data = JSON.parse(line);
-
-          if (data.type === "token") {
-            fullResponse += data.content;
-
-            setMessages((previous) => {
-              const updated = [...previous];
-
-              // The last message is the assistant message
-              // currently being streamed.
-              updated[updated.length - 1] = {
-                role: "assistant",
-                content: fullResponse,
-              };
-
-              return updated;
-            });
-          }
-
-          if (data.type === "sources") {
-            setSources(data.sources);
-          }
-
-          if (data.type === "done") {
-            console.log("Streaming complete");
-          }
-        }
-      }
-
-      // Process any remaining buffered line.
-      if (buffer.trim()) {
-        const data = JSON.parse(buffer);
-
-        if (data.type === "token") {
-          fullResponse += data.content;
-
-          setMessages((previous) => {
-            const updated = [...previous];
-
-            updated[updated.length - 1] = {
-              role: "assistant",
-              content: fullResponse,
-            };
-
-            return updated;
-          });
-        }
-
-        if (data.type === "sources") {
-          setSources(data.sources);
-        }
-      }
-
-      setMessage("");
-    } catch (error) {
-      console.error(error);
-
-      setMessages((previous) => {
-        const updated = [...previous];
-
-        updated[updated.length - 1] = {
-          role: "assistant",
-          content: "Unable to connect to the AI backend.",
-        };
-
-        return updated;
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <main className="min-h-screen bg-black text-white">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b border-zinc-900/80 bg-black/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <a
-            href="#"
-            className="text-lg font-bold tracking-tight"
-          >
-            {profile.name.toUpperCase()}
-          </a>
-
-          <div className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
-            <a
-              href="#about"
-              className="transition hover:text-white"
-            >
-              About
-            </a>
-
-            <a
-              href="#experience"
-              className="transition hover:text-white"
-            >
-              Experience
-            </a>
-
-            <a
-              href="#projects"
-              className="transition hover:text-white"
-            >
-              Projects
-            </a>
-
-            <a
-              href="#skills"
-              className="transition hover:text-white"
-            >
-              Skills
-            </a>
-
-            <a
-              href="#ai"
-              className="rounded-full border border-zinc-700 px-4 py-2 text-white transition hover:border-zinc-400"
-            >
-              Ask My AI
-            </a>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="header">
+        <nav className="wrap nav" aria-label="Main navigation">
+          <a className="brand" href="#main"><span aria-hidden="true">YR</span> Yogish Reddy</a>
+          <div className="nav-links">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a className="nav-chat" href="#ai">Ask my AI</a>
           </div>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-6 py-24">
-        <div className="max-w-5xl">
-          <p className="mb-6 text-sm font-medium tracking-[0.25em] text-zinc-500">
-            CLOUD • DEVOPS • AI ENGINEERING
-          </p>
-
-          <h1 className="text-5xl font-bold leading-tight tracking-tight md:text-7xl">
-            {profile.tagline}
-          </h1>
-
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-400 md:text-xl">
-            {profile.summary}
-          </p>
-
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="#projects"
-              className="rounded-lg bg-white px-6 py-3 font-medium text-black transition hover:bg-zinc-200"
-            >
-              View Projects
-            </a>
-
-            <a
-              href="#ai"
-              className="rounded-lg border border-zinc-700 px-6 py-3 font-medium transition hover:border-zinc-400"
-            >
-              Ask My AI →
-            </a>
-          </div>
-        </div>
-
-        {/* Focus areas */}
-        <div className="mt-20 flex flex-wrap gap-3">
-          {profile.focus.map((item) => (
-            <span
-              key={item}
-              className="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-400"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* About */}
-      <section
-        id="about"
-        className="border-t border-zinc-900"
-      >
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="text-sm font-medium tracking-[0.2em] text-zinc-500">
-            ABOUT
-          </p>
-
-          <div className="mt-10 grid gap-12 md:grid-cols-2">
-            <div>
-              <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
-                From infrastructure to intelligent systems.
-              </h2>
-            </div>
-
-            <div>
-              <p className="leading-8 text-zinc-400">
-                My background is in cloud infrastructure, CI/CD and DevOps.
-                I&apos;m expanding into AI engineering, agentic systems and
-                AI-powered platform engineering by building practical,
-                production-oriented projects.
-              </p>
+        </nav>
+      </header>
+      <main id="main" className="wrap">
+        <section id="about" className="hero" aria-labelledby="intro">
+          <div>
+            <p className="eyebrow">DevOps &amp; AI Engineering</p>
+            <h1 id="intro">Yogish Reddy <span>Dwarampudi</span></h1>
+            <p className="intro">I support enterprise CI/CD at Accenture and build AI tools for engineering workflows.</p>
+            <p className="location">Bengaluru, India</p>
+            <div className="actions">
+              <a className="button primary" href="#projects">Explore my projects</a>
+              <a className="button secondary" href="#ai">Ask my AI</a>
             </div>
           </div>
-        </div>
-      </section>
+          <aside className="scale" aria-label="Scale of the CloudBees CI environment">
+            <p className="eyebrow">CloudBees CI environment</p>
+            <dl>
+              <div><dt>Jenkins controllers</dt><dd>300+</dd></div>
+              <div><dt>Builds per day</dt><dd>~3,000</dd></div>
+              <div><dt>Lines of business</dt><dd>9</dd></div>
+            </dl>
+          </aside>
+        </section>
 
-      {/* Experience */}
-      <section
-        id="experience"
-        className="border-t border-zinc-900"
-      >
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="text-sm font-medium tracking-[0.2em] text-zinc-500">
-            EXPERIENCE
-          </p>
-
-          <div className="mt-12 space-y-12">
-            {experience.map((item) => (
-              <article
-                key={`${item.company}-${item.role}`}
-                className="border-l border-zinc-800 pl-6"
-              >
-                <p className="text-sm font-medium tracking-wider text-zinc-500">
-                  {item.company.toUpperCase()}
-                </p>
-
-                <h2 className="mt-2 text-2xl font-semibold">
-                  {item.role}
-                </h2>
-
-                <p className="mt-5 max-w-3xl leading-8 text-zinc-400">
-                  {item.description}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {item.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full bg-zinc-900 px-3 py-1 text-xs text-zinc-400"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-              </article>
+        <section className="section" id="experience" aria-labelledby="experience-title">
+          <p className="eyebrow">Experience</p>
+          <h2 id="experience-title">Production CI/CD at Accenture</h2>
+          <p className="section-copy">Associate Software Engineer since September 2024. On the CloudBees CI / Jenkins platform team since May 2025.</p>
+          <div className="work-grid">
+            {experience.map(([title, description]) => (
+              <article key={title}><h3>{title}</h3><p>{description}</p></article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Projects */}
-      <section
-        id="projects"
-        className="border-t border-zinc-900"
-      >
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="text-sm font-medium tracking-[0.2em] text-zinc-500">
-            PROJECTS
-          </p>
-
-          <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-            Things I&apos;m building.
-          </h2>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="group flex flex-col rounded-2xl border border-zinc-800 p-6 transition duration-300 hover:-translate-y-1 hover:border-zinc-600"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-xl font-semibold">
-                    {project.title}
-                  </h3>
-
-                  <span className="whitespace-nowrap rounded-full bg-zinc-900 px-3 py-1 text-xs text-zinc-500">
-                    {project.status}
-                  </span>
-                </div>
-
-                <p className="mt-5 flex-1 text-sm leading-7 text-zinc-400">
-                  {project.description}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-zinc-800 px-3 py-1 text-xs text-zinc-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+        <section className="section" id="projects" aria-labelledby="projects-title">
+          <p className="eyebrow">Selected projects</p>
+          <h2 id="projects-title">From CI/CD to AI applications</h2>
+          <div className="projects">
+            <article className="project featured">
+              <p className="status">Live MVP</p>
+              <h3>AI Portfolio Agent</h3>
+              <p>The assistant on this site answers questions about my work using a curated knowledge base. It streams replies and retrieves context for follow-up questions.</p>
+              <p className="stack">Next.js · FastAPI · Gemini · RAG</p>
+              <div className="project-links"><a href="#ai">Try the assistant</a><a href="https://github.com/yogishreddy/yogish-portfolio">Source on GitHub</a></div>
+            </article>
+            <article className="project">
+              <p className="status">Early prototype</p>
+              <h3>AI SRE Platform</h3>
+              <p>I’ve set up a local Jenkins environment, tested builds and experimented with Docker images and SonarQube. The planned agent will investigate CI/CD failures and gather evidence for operators.</p>
+              <p className="stack">Jenkins · Docker · SonarQube</p>
+            </article>
+            <article className="project">
+              <p className="status">Completed team project</p>
+              <h3>Wireless sensor routing</h3>
+              <p>I contributed to the Python implementation of Grey Wolf Optimization in a simulator that searches for paths through active sensors.</p>
+              <p className="stack">Python · Network simulation</p>
+            </article>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Skills */}
-      <section
-        id="skills"
-        className="border-t border-zinc-900"
-      >
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="text-sm font-medium tracking-[0.2em] text-zinc-500">
-            TECHNOLOGIES
-          </p>
-
-          <div className="mt-12 grid gap-10 md:grid-cols-2">
-            {Object.entries(skills).map(([category, items]) => (
-              <div key={category}>
-                <h3 className="text-lg font-semibold capitalize">
-                  {category}
-                </h3>
-
-                <div className="mt-4 flex flex-wrap gap-3">
-                  {items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-zinc-800 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+        <section className="section credentials" id="skills" aria-labelledby="skills-title">
+          <div>
+            <p className="eyebrow">Skills</p>
+            <h2 id="skills-title">Tools I work with</h2>
+            <dl className="tools">
+              <div><dt>Platform operations</dt><dd>CloudBees CI, Jenkins, GitHub, Docker, AWS EC2, EKS, ECR and Systems Manager</dd></div>
+              <div><dt>Automation</dt><dd>Python, Bash, working knowledge of Terraform and Helm</dd></div>
+              <div><dt>AI projects</dt><dd>Gemini, embeddings, RAG, FastAPI and Next.js</dd></div>
+            </dl>
           </div>
-        </div>
-      </section>
-
-      {/* AI Assistant */}
-      <section
-        id="ai"
-        className="border-t border-zinc-900"
-      >
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="text-sm font-medium tracking-[0.2em] text-zinc-500">
-            AI ASSISTANT
-          </p>
-
-          <div className="mt-10 grid gap-12 md:grid-cols-2">
-            {/* Introduction */}
-            <div>
-              <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
-                Ask me anything about my work.
-              </h2>
-
-              <p className="mt-6 max-w-lg leading-8 text-zinc-400">
-                Ask questions about my experience, projects, skills,
-                technologies and technical work.
-              </p>
-            </div>
-
-            {/* Chat */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
-              <label
-                htmlFor="ai-question"
-                className="text-sm font-medium text-zinc-300"
-              >
-                Your question
-              </label>
-
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                <input
-                  id="ai-question"
-                  type="text"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      askAI();
-                    }
-                  }}
-                  placeholder="e.g. What technologies does Yogish know?"
-                  className="min-w-0 flex-1 rounded-lg border border-zinc-800 bg-black px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-zinc-500"
-                />
-
-                <button
-                  onClick={askAI}
-                  disabled={loading}
-                  className="rounded-lg bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {loading ? "Generating..." : "Ask"}
-                </button>
-              </div>
-
-              {/* Chat messages */}
-              {messages.length > 0 && (
-                <div className="mt-6 space-y-4">
-                  {messages.map((chatMessage, index) => (
-                    <div
-                      key={index}
-                      className={
-                        chatMessage.role === "user"
-                          ? "flex justify-end"
-                          : "flex justify-start"
-                      }
-                    >
-                      <div
-                        className={
-                          chatMessage.role === "user"
-                            ? "max-w-[85%] rounded-2xl bg-white px-4 py-3 text-sm text-black"
-                            : "max-w-[85%] rounded-2xl border border-zinc-800 bg-black px-4 py-3 text-sm leading-7 text-zinc-300"
-                        }
-                      >
-                        <p>
-                          {chatMessage.content}
-                          {loading &&
-                            chatMessage.role === "assistant" &&
-                            index === messages.length - 1 && (
-                              <span className="ml-1 inline-block animate-pulse">
-                                ▋
-                              </span>
-                            )}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Retrieved sources */}
-              {sources.length > 0 && (
-                <div className="mt-6 border-t border-zinc-800 pt-5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
-                    Retrieved sources
-                  </p>
-
-                  <div className="mt-3 space-y-2">
-                    {sources.map((source) => (
-                      <div
-                        key={source.title}
-                        className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-3"
-                      >
-                        <span className="text-sm text-zinc-300">
-                          {source.title}
-                        </span>
-
-                        <span className="text-xs text-zinc-500">
-                          {(source.similarity * 100).toFixed(1)}%
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+          <div>
+            <p className="eyebrow">Credentials</p>
+            <h2>Certifications &amp; education</h2>
+            <ul>{credentials.map((credential) => <li key={credential}>{credential}</li>)}</ul>
+            <p>B.Tech in Computer Science, NBKR Institute of Science &amp; Technology, 2024.</p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="border-t border-zinc-900">
-        <div className="mx-auto max-w-6xl px-6 py-10 text-center text-sm text-zinc-600">
-          © {new Date().getFullYear()} {profile.name}. Built with Next.js.
+        <section className="section ai-section" id="ai" aria-labelledby="ai-title">
+          <div>
+            <p className="eyebrow">Portfolio assistant</p>
+            <h2 id="ai-title">Ask about my work</h2>
+            <p className="section-copy">Explore my Accenture experience, project progress, skills or credentials. You can ask follow-up questions in the same chat.</p>
+          </div>
+          <PortfolioChat />
+        </section>
+      </main>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <div><h2>Get in touch</h2><p>Yogish Reddy Dwarampudi</p></div>
+          <div className="actions"><a href="mailto:yogishreddy2002@gmail.com">Email</a><a href="https://github.com/yogishreddy">GitHub</a></div>
         </div>
       </footer>
-    </main>
+    </>
   );
 }

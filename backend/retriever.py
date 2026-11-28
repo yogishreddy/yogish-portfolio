@@ -33,6 +33,7 @@ def infer_query_category(query):
 import json
 import math
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
@@ -61,7 +62,7 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 # Load knowledge index
 # --------------------------------------------------
 
-with open("knowledge/index.json", "r", encoding="utf-8") as file:
+with (Path(__file__).resolve().parent / "knowledge" / "index.json").open(encoding="utf-8") as file:
     index = json.load(file)
 
 
@@ -122,8 +123,8 @@ def retrieve(query, top_k=3):
             query_embedding,
             document["embedding"]        )
         score = similarity
-        if query_category and document["category"] == query_category:
-            score +=0.10
+        if query_category and document["category"] == query_category and similarity >= 0.70:
+            score += 0.10
 
         results.append(
             {
