@@ -1,9 +1,9 @@
 import PortfolioChat from "./portfolio-chat";
 
 const experience = [
-  ["Pipeline reliability", "Troubleshoot failed builds, agent connectivity and workspace issues across managed Jenkins controllers and Windows, Linux and EKS build agents."],
+  ["Pipeline reliability", "Investigate failed builds across Windows and Linux agents. For ephemeral EKS agents, use Datadog to examine pod memory issues and troubleshoot connectivity."],
   ["Python automation", "Write scripts to search Jenkins controller logs for specific patterns and automate vulnerability remediation on build agents."],
-  ["Platform maintenance", "Support CloudBees CI upgrades, plugin validation, Docker image updates and AWS backup and restore activities."],
+  ["Plugin lifecycle", "Reviewed unsupported Jenkins plugins. Checked which were in use, traced dependencies, assessed alternatives and documented proposed changes for application teams."],
 ];
 
 const credentials = [
@@ -66,7 +66,7 @@ export default function Home() {
             <article className="project featured">
               <p className="status">Live MVP</p>
               <h3>AI Portfolio Agent</h3>
-              <p>The assistant on this site answers questions about my work using a curated knowledge base. It streams replies and retrieves context for follow-up questions.</p>
+              <p>I built this assistant with Next.js and FastAPI. For open-ended questions, it uses Gemini embeddings to find relevant profile documents, streams the answer and shows which sources it consulted.</p>
               <p className="stack">Next.js · FastAPI · Gemini · RAG</p>
               <div className="project-links"><a href="#ai">Try the assistant</a><a href="https://github.com/yogishreddy/yogish-portfolio">Source on GitHub</a></div>
             </article>

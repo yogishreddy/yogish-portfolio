@@ -12,6 +12,20 @@ DOCUMENTS = {
     )
 }
 
+WORK_HIGHLIGHTS = json.loads(
+    (Path(__file__).resolve().parent / "knowledge" / "work-highlights.json").read_text(encoding="utf-8")
+)
+
+
+def matching_highlights(question):
+    words = set(re.findall(r"[a-z0-9]+", question.lower()))
+    return [
+        {**item, "similarity": None}
+        for item in WORK_HIGHLIGHTS
+        if words.intersection(item["terms"])
+    ]
+
+
 ANSWERS = [
     (
         ("what does yogish do at accenture", "tell me about his accenture experience", "what is his current role"),
@@ -41,4 +55,7 @@ def direct_answer(question):
     for aliases, answer, document_ids in ANSWERS:
         if normalized in aliases:
             return answer, [DOCUMENTS[document_id] for document_id in document_ids]
+    if normalized == "how does yogish review jenkins plugins":
+        item = WORK_HIGHLIGHTS[0]
+        return item["content"], [item["title"]]
     return None

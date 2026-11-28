@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 from google import genai
 
-from portfolio_answers import direct_answer
+from portfolio_answers import direct_answer, matching_highlights
 from retriever import retrieve, infer_query_category
 from query_rewriter import rewrite_query
 
@@ -187,6 +187,7 @@ def chat(request: ChatRequest):
         )
 
     results = [result for result in results if result["similarity"] >= 0.70]
+    results.extend(matching_highlights(search_query))
     if not results:
         return StreamingResponse(
             answer_events("I don't have enough information about that.", []),

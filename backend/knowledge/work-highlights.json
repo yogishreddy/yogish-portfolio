@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Jenkins plugin reviews",
+    "terms": [
+      "plugin",
+      "plugins",
+      "governance"
+    ],
+    "content": "Yogish reviewed unsupported Jenkins plugins. He checked usage, dependencies, health indicators and alternatives, and prepared release notes to help application teams plan changes."
+  },
+  {
+    "title": "EKS build agent operations",
+    "terms": [
+      "eks",
+      "pods",
+      "pod",
+      "datadog",
+      "agents",
+      "restore"
+    ],
+    "content": "Yogish troubleshoots static Windows and Linux build agents and ephemeral Jenkins agents on EKS. His work includes investigating agent connectivity and pod memory issues, monitoring EKS workloads in Datadog and supporting AWS backup and restore."
+  }
+]

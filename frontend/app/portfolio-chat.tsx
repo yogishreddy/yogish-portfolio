@@ -12,7 +12,7 @@ type Event =
 const questions = [
   "What does Yogish do at Accenture?",
   "What has Yogish built with AI?",
-  "What has Yogish implemented in his AI SRE project?",
+  "How does Yogish review Jenkins plugins?",
   "What certifications does Yogish have?",
 ];
 
