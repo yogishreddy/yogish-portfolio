@@ -103,7 +103,35 @@ def similarities(vector):
     return {d["id"]: cosine_similarity(vector, d["embedding"]) for d in index}
 
 
+# Role overviews retrieve complementary evidence. Specific factual questions
+# still use normal ranking and selection, even when a job title is mentioned.
+ROLE_EVIDENCE = {
+    r"platform|devops": ("ci", "automation", "scale"),
+    r"cloud": ("eks", "automation", "migration"),
+    r"sre|site reliability": ("ops", "eks", "sre"),
+    r"applied ai": ("portfolio", "violet", "shorts"),
+    r"ai infrastructure|mlops|ml ops": ("eks", "portfolio", "certs"),
+    r"forward[ -]deployed|fde": ("automation", "santha", "portfolio"),
+}
+
+
+def role_evidence(query):
+    query = query.lower().strip(" ?!.")
+    for role, ids in ROLE_EVIDENCE.items():
+        title = rf"(?:{role})(?: engineer(?:ing)?)?(?: roles?| positions?)?"
+        if re.fullmatch(
+            r"(?:what makes (?:yogish|him) a (?:good |strong )?fit for |"
+            r"what experience is relevant to |why (?:hire|consider) (?:him|yogish) for |"
+            r"is (?:he|yogish) a (?:good |strong )?fit for |"
+            r"(?:show |describe )?(?:yogish.s |his )?experience (?:for|in) )"
+            rf"(?:(?:a|an) )?{title}", query
+        ):
+            return ids
+    return ()
+
+
 def retrieve(query, top_k=3):
+    preferred = role_evidence(query)
     try:
         scores = similarities(embed_query(query))
     except Exception:
@@ -116,7 +144,12 @@ def retrieve(query, top_k=3):
         similarity = scores.get(doc["id"], 0)
         if doc["id"] == "automation" and "accenture" in query.lower():
             hits += 1
+        if doc["id"] in preferred:
+            hits += 1
+            bonus = 3 - preferred.index(doc["id"])
+        else:
+            bonus = 0
         if hits or similarity >= 0.70:
             results.append({**doc, "similarity": similarity,
-                            "score": similarity + min(hits, 3) * 0.15})
+                            "score": bonus + similarity + min(hits, 3) * 0.15})
     return sorted(results, key=lambda d: d["score"], reverse=True)[:top_k]

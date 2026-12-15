@@ -2,6 +2,7 @@ import { github } from "./profile";
 
 export const projects = [
   {
+    id: "portfolio",
     title: "AI-Powered Portfolio Assistant",
     status: "Completed · Live",
     summary:
@@ -14,6 +15,7 @@ export const projects = [
     demo: true,
   },
   {
+    id: "violet",
     title: "Violet Companion",
     status: "Completed",
     summary:
@@ -24,6 +26,7 @@ export const projects = [
       "Rust · Tauri · React · TypeScript · Three-VRM · Groq Whisper · Gemini API · Kokoro-82M",
   },
   {
+    id: "shorts",
     title: "Daily Shorts Automation",
     status: "Completed",
     summary: "Turns trending topics into narrated, captioned short videos.",
@@ -32,6 +35,7 @@ export const projects = [
     stack: "Python · GitHub Actions · Gemini API · Edge-TTS · FFmpeg · Wan 2.1",
   },
   {
+    id: "sre",
     title: "AI SRE / Jenkins Log Analysis Agent",
     status: "In development",
     summary:

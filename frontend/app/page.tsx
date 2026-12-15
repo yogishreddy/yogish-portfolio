@@ -1,3 +1,4 @@
+import RoleGuide from "./role-guide";
 import { certifications, email, github } from "../data/profile";
 import { domains } from "../data/experience";
 import { projects } from "../data/projects";
@@ -7,11 +8,11 @@ import PortfolioChat from "./portfolio-chat";
 
 const resume = "/Yogish-Reddy-Dwarampudi.pdf";
 const nav = [
+  "Roles",
   "Experience",
   "Projects",
   "Skills",
   "Education",
-  "Labs",
   "Contact",
 ];
 const metrics = [
@@ -74,6 +75,10 @@ export default function Home() {
               Building reliable cloud infrastructure, scalable CI/CD platforms,
               and intelligent AI-powered applications.
             </p>
+            <p className="employer">
+              Associate Software Engineer at <strong>Accenture</strong> · 2+
+              years
+            </p>
             <div className="actions">
               <a className="button primary" href="#projects">
                 View Projects <span>↓</span>
@@ -94,6 +99,7 @@ export default function Home() {
               </a>
             </div>
             <div className="social">
+              <a href="#roles">Explore roles ↓</a>
               <a href={github}>GitHub ↗</a>
               <a href="#contact">Contact Me ↗</a>
             </div>
@@ -109,6 +115,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <RoleGuide />
         <section id="experience">
           <Heading index={1}>Enterprise experience</Heading>
           <article>
@@ -141,7 +148,7 @@ export default function Home() {
           <p>Independent software and automation projects</p>
           <div className="grid">
             {projects.map((p) => (
-              <article key={p.title}>
+              <article key={p.title} id={p.id}>
                 <small className={p.status.startsWith("In") ? "amber" : ""}>
                   ● {p.status}
                 </small>

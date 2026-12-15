@@ -43,3 +43,21 @@ class PortfolioTests(unittest.TestCase):
         for q in json.loads(Path("eval/questions.json").read_text(encoding="utf8")):
             ids = {d["id"] for d in retriever.retrieve(q["question"])}
             self.assertTrue(set(q["expected_documents"]) <= ids, q)
+
+    def test_recruiter_questions(self, _):
+        for role, phrase in [
+            ("DevOps", "controller logs"),
+            ("Platform Engineer", "Jenkins"),
+            ("Cloud Engineer", "AWS resource"),
+            ("SRE roles", "In development"),
+            ("Applied AI", "Kokoro"),
+            ("AI infrastructure", "ephemeral"),
+            ("MLOps", "certified"),
+            ("Forward Deployed Engineer", "Santha"),
+        ]:
+            with self.subTest(role=role):
+                answer = self.answer(f"What experience is relevant to {role}?")
+                self.assertIn(phrase.lower(), answer.lower())
+                self.assertIn("[3]", answer)
+        self.assertIn("Datadog", self.answer("What makes Yogish a fit for SRE roles?"))
+        self.assertFalse(retriever.role_evidence("Did he run MLOps in production?"))

@@ -15,3 +15,7 @@ After changing knowledge/documents.json run python build_index.py from backend. 
 Query rewriting resolves follow-ups. The retriever combines Gemini cosine similarity (0.70 minimum for semantic-only results) with document keywords. Common questions select retrieved documents directly. Otherwise Gemini selects source IDs and the server streams only the corresponding verified passages, with numbered citations, over NDJSON. An empty selection means the information is undocumented. A generation outage signals an error for retry.
 
 The bundled 768-dimensional index is sufficient for 22 documents. For shared PostgreSQL search, configure PORTFOLIO_VECTOR_URL for a dedicated database with pgvector available. Run python sync_vectors.py after indexing to replace the portfolio_documents table contents transactionally. If the database is unavailable or out of sync the service uses the bundled vectors. No database is required for the default deployment.
+
+## Role-specific résumés
+
+The role guide uses frontend/data/roles.json. Each entry includes the ordered indexes of the work bullets and selected projects from resumes/base.html (Santha is added in resumes/render.cjs). From the repository root, run node resumes/render.cjs with playwright-core installed and Chrome available. Verify one page per file and review the PDFs in frontend/public before publishing. These build tools are unnecessary on Render.

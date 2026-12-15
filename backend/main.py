@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from google import genai
 
 import re
-from retriever import retrieve
+from retriever import retrieve, role_evidence
 from query_rewriter import rewrite_query
 
 
@@ -105,6 +105,9 @@ def select_sources(question, results):
     # Stable, high-confidence routes still require retrieved documents.
     by_id = {d["id"]: d for d in results}
     query = question["original"].lower().strip(" ?!.")
+    roles = role_evidence(query)
+    if roles and all(key in by_id for key in roles):
+        return [by_id[key] for key in roles]
     routes = [
         (r"what does yogish do at accenture", ("scale", "ci", "automation")),
         (r"what (?:has|did) yogish (?:build|built) with ai", ("projects",)),
@@ -147,7 +150,7 @@ def events(request):
     selected = []
     if question and not PRIVATE.search(question):
         query = question
-        if request.history:
+        if request.history and not role_evidence(question):
             try:
                 history = [m.model_dump() for m in request.history[-10:]]
                 query = rewrite_query(question, history) or question
