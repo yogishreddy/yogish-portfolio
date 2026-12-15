@@ -19,3 +19,7 @@ The bundled 768-dimensional index is sufficient for 22 documents. For shared Pos
 ## Role-specific résumés
 
 The homepage presents one general résumé and leads with enterprise experience. The five role-specific PDFs remain available by direct URL for targeted applications. The résumé generator uses frontend/data/roles.json. Each entry selects work bullets and independent projects by ID from resumes/base.html. The Dwarampudi entry controls the main PDF. The renderer checks all six layouts for overflow before writing files. From the repository root, run node resumes/render.cjs with playwright-core installed and Chrome available. Verify one page per file and review the PDFs in frontend/public before publishing. These build tools are unnecessary on Render.
+
+### Recruiter interview checks
+
+From backend run python -m eval.recruiter http://127.0.0.1:8000/chat against a running service. The interview checks 20 prompts including follow-ups, citations and missing information. It is a regression suite, not a prediction of accuracy on new questions. Common screening topics retrieve approved excerpts by ID. Other questions use semantic and keyword search, with Gemini selecting only IDs from retrieved passages. Keep excerpts and role summaries consistent with their parent documents. They are metadata and do not change the embedded text.

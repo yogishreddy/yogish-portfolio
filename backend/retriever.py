@@ -109,7 +109,7 @@ ROLE_EVIDENCE = {
     r"platform|devops": ("ci", "automation", "scale"),
     r"cloud": ("eks", "automation", "migration"),
     r"sre|site reliability": ("ops", "eks", "sre"),
-    r"applied ai|applied artificial intelligence": ("portfolio", "violet", "shorts"),
+    r"applied ai|applied artificial intelligence|ai application": ("portfolio", "violet", "shorts"),
     r"ai infrastructure|mlops|ml ops": ("eks", "portfolio", "certs"),
     r"forward[ -]deployed|fde": ("automation", "santha", "portfolio"),
 }
@@ -126,14 +126,26 @@ def role_evidence(query):
         rf"(?:{fit}|suitable|qualified|well suited) (?:for|as)|"
         rf"what makes (?:yogish|him) {fit} for|"
         rf"(?:would|does) {person} (?:be a fit for|fit|suit)|"
+        r"(?:would|do|should) (?:you|we|i) (?:recommend|shortlist|hire|interview|consider) (?:him|yogish) (?:for|as)|"
         r"what experience is relevant to|why (?:should (?:we|i) )?(?:hire|consider) (?:him|yogish) for|"
         r"(?:show |describe )?(?:yogish['’]s |his )?experience (?:for|in))"
     )
     for role, ids in ROLE_EVIDENCE.items():
-        title = rf"(?:{role})(?: engineer(?:ing)?)?(?: roles?| positions?| jobs?)?"
+        title = rf"(?:{role})(?: engineer(?:ing)?)?(?: roles?| positions?| openings?| jobs?)?"
         if re.fullmatch(rf"{intent} (?:(?:a|an|the|our) )?{title}", query):
             return ids
     return ()
+
+
+def retrieve_excerpts(references):
+    """Fetch approved fields by document ID for high-confidence recruiter intents."""
+    by_id = {doc["id"]: doc for doc in documents}
+    selected = []
+    for key, field in references:
+        doc = by_id[key]
+        passage = doc[field] if field in ("content", "role_summary") else doc["excerpts"][field]
+        selected.append({**doc, "content": passage, "similarity": None})
+    return selected
 
 
 def retrieve(query, top_k=3):

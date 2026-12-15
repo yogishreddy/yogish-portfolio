@@ -477,3 +477,8 @@ input {
     flex-wrap: wrap;
   }
 }
+
+.reply a {
+  color: var(--accent);
+  text-decoration: underline;
+}

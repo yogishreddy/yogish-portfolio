@@ -1,3 +1,4 @@
+import re
 import os
 
 from dotenv import load_dotenv
@@ -20,6 +21,13 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 def rewrite_query(question, history):
 
+    # Only resolve short status follow-ups against an unambiguous prior user topic.
+    if re.fullmatch(r"(?:is (?:it|that|this) (?:live|deployed|complete|done)|has it shipped)(?: yet)?[?.!]*",
+                    question.strip(), re.I):
+        previous = next((m["content"] for m in reversed(history) if m["role"] == "user"), "")
+        if (re.search(r"\b(?:jenkins|sre)\b.*\b(?:agent|analyzer|prototype)\b", previous, re.I)
+                and not re.search(r"\b(?:violet|shorts|portfolio|santha)\b", previous, re.I)):
+            return "Is the Jenkins analysis agent deployed?"
     if history:
         history_text = "\n".join(
         [

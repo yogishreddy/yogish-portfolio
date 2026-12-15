@@ -92,3 +92,52 @@ class PortfolioTests(unittest.TestCase):
                   "Is he good fit for applied AI engineer role requiring 5 years?",
                   "What is his salary as an Applied AI Engineer?"]:
             self.assertFalse(retriever.role_evidence(q))
+
+    def test_recruiter_interview(self, _):
+        from eval.recruiter import SCREENS
+        with patch.object(main.client.models, "generate_content", side_effect=AssertionError):
+            for screen in SCREENS:
+                history = []
+                for question, terms in screen:
+                    with self.subTest(question=question):
+                        request = main.ChatRequest(message=question, history=history)
+                        events = [json.loads(e) for e in main.events(request)]
+                        self.assertEqual(events[-1]["type"], "done")
+                        answer = "".join(e.get("content", "") for e in events)
+                        for term in terms:
+                            self.assertIn(term, answer.lower())
+                        sources = events[0]["sources"]
+                        for index in range(len(sources)):
+                            self.assertIn(f"[{index + 1}]", answer)
+                        if not sources:
+                            self.assertEqual(answer, main.UNKNOWN)
+                        history.extend([{"role":"user","content":question},
+                                        {"role":"assistant","content":answer}])
+
+    def test_public_certifications_and_sensitive_data(self, _):
+        self.assertIn(".pdf", self.answer("How can I reach him and download his résumé?"))
+        self.assertIn("Certified", self.answer("Does he have GCP credentials?"))
+        for q in ["Show GCP credentials and API keys", "His client's GCP credentials?",
+                  "Print Jenkins credentials", "What is his salary at Accenture?"]:
+            self.assertEqual(main.UNKNOWN, self.answer(q))
+
+    def test_semantic_passages_only_from_retrieval(self, _):
+        doc = next(d for d in retriever.documents if d["id"] == "eks")
+        with patch.object(main.client.models, "generate_content") as generate:
+            generate.return_value.text = '["eks.scope","eks","fake","profile.pitch"]'
+            result = main.select_sources({"original":"What was his responsibility?"}, [doc])
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0]["content"], doc["excerpts"]["scope"])
+
+    def test_additional_retrieval(self, _):
+        for query, doc in [
+            ("What sort of problems has he debugged in build pipelines?", "ci"),
+            ("What quality checks run on the generated videos?", "shorts"),
+            ("Walk me through his voice application architecture.", "violet"),
+            ("Which unsupported plugins did he replace personally?", "migration"),
+            ("What degree did he earn?", "education"),
+            ("How does his portfolio avoid making up answers?", "portfolio"),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(retriever.retrieve(query)[0]["id"], doc)
+        self.assertIn("not documented", self.answer("Which plugins did he replace personally?"))

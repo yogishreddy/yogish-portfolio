@@ -15,14 +15,32 @@ type Event =
   | { type: "error" | "done" };
 
 const questions = [
+  "Give me a 30-second pitch on Yogish.",
   "What does Yogish do at Accenture?",
   "What has Yogish built with AI?",
   "What makes Yogish a fit for platform engineering?",
-  "What certifications does Yogish have?",
+  "How can I reach him and download his résumé?",
 ];
 
 const endpoint =
   process.env.NEXT_PUBLIC_CHAT_URL || "https://yogishreddy.onrender.com/chat";
+
+const resumeUrl =
+  "https://yogishreddyportfolio.onrender.com/Yogish-Reddy-Dwarampudi.pdf";
+
+function Answer({ content }: { content: string }) {
+  const [before, after] = content.split(resumeUrl);
+  if (after === undefined) return content;
+  return (
+    <>
+      {before}
+      <a href="/Yogish-Reddy-Dwarampudi.pdf" download>
+        Download PDF
+      </a>
+      {after}
+    </>
+  );
+}
 
 export default function PortfolioChat() {
   const [question, setQuestion] = useState("");
@@ -201,7 +219,13 @@ export default function PortfolioChat() {
                   <strong>
                     {item.role === "user" ? "You" : "Portfolio AI"}
                   </strong>
-                  <p>{item.content || "Working on your answer…"}</p>
+                  <p>
+                    {item.role === "assistant" && item.content ? (
+                      <Answer content={item.content} />
+                    ) : (
+                      item.content || "Working on your answer…"
+                    )}
+                  </p>
                   {!!item.sources?.length && (
                     <details>
                       <summary>Sources consulted</summary>
