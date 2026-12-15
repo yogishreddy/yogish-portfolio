@@ -1,123 +1,248 @@
+import { certifications, email, github } from "../data/profile";
+import { domains } from "../data/experience";
+import { projects } from "../data/projects";
+import { skills } from "../data/skills";
+import Stack from "./stack";
 import PortfolioChat from "./portfolio-chat";
 
-const experience = [
-  ["Pipeline reliability", "Investigate failed builds across Windows and Linux agents. For ephemeral EKS agents, use Datadog to examine pod memory issues and troubleshoot connectivity."],
-  ["Python automation", "Write scripts to search Jenkins controller logs for specific patterns and automate vulnerability remediation on build agents."],
-  ["Plugin lifecycle", "Reviewed unsupported Jenkins plugins. Checked which were in use, traced dependencies, assessed alternatives and documented proposed changes for application teams."],
+const resume = "/Yogish-Reddy-Dwarampudi.pdf";
+const nav = [
+  "Experience",
+  "Projects",
+  "Skills",
+  "Education",
+  "Labs",
+  "Contact",
 ];
-
-const credentials = [
-  "Google Cloud Professional Data Engineer",
-  "Google Cloud Professional Machine Learning Engineer",
-  "GitHub Copilot certification",
+const metrics = [
+  ["300+", "Jenkins controllers"],
+  ["~3,000", "Daily builds"],
+  ["9", "Lines of business"],
+  ["3", "Certifications"],
 ];
-
+function Heading({ index, children }: { index: number; children: string }) {
+  return (
+    <h2>
+      <span>0{index} /</span>
+      {children}
+    </h2>
+  );
+}
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="header">
-        <nav className="wrap nav" aria-label="Main navigation">
-          <a className="brand" href="#main"><span aria-hidden="true">YR</span> Yogish Reddy</a>
-          <div className="nav-links">
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a className="nav-chat" href="#ai">Ask my AI</a>
-          </div>
-        </nav>
+      <header>
+        <div className="wrap bar">
+          <a className="logo" href="#home">
+            <b aria-hidden="true">&gt;_</b> Yogish Reddy
+          </a>
+          <nav>
+            {nav.map((n) => (
+              <a key={n} href={"#" + n.toLowerCase()}>
+                {n}
+              </a>
+            ))}
+          </nav>
+          <PortfolioChat />
+        </div>
       </header>
-      <main id="main" className="wrap">
-        <section id="about" className="hero" aria-labelledby="intro">
+      <main className="wrap" id="home">
+        <section className="hero">
           <div>
-            <p className="eyebrow">DevOps &amp; AI Engineering</p>
-            <h1 id="intro">Yogish Reddy <span>Dwarampudi</span></h1>
-            <p className="intro">I support enterprise CI/CD at Accenture and build AI tools for engineering workflows.</p>
-            <p className="location">Bengaluru, India</p>
+            <div className="location">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              Bengaluru, Karnataka, India
+            </div>
+            <h1>
+              Yogish Reddy
+              <br />
+              Dwarampudi
+            </h1>
+            <p className="role">DevOps &amp; AI Engineer</p>
+            <p className="tag">
+              Building reliable cloud infrastructure, scalable CI/CD platforms,
+              and intelligent AI-powered applications.
+            </p>
             <div className="actions">
-              <a className="button primary" href="#projects">Explore my projects</a>
-              <a className="button secondary" href="#ai">Ask my AI</a>
+              <a className="button primary" href="#projects">
+                View Projects <span>↓</span>
+              </a>
+              <a className="button" href={resume} download>
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5" />
+                </svg>
+                Download Resume
+              </a>
+            </div>
+            <div className="social">
+              <a href={github}>GitHub ↗</a>
+              <a href="#contact">Contact Me ↗</a>
             </div>
           </div>
-          <aside className="scale" aria-label="Scale of the CloudBees CI environment">
-            <p className="eyebrow">CloudBees CI environment</p>
-            <dl>
-              <div><dt>Jenkins controllers</dt><dd>300+</dd></div>
-              <div><dt>Builds per day</dt><dd>~3,000</dd></div>
-              <div><dt>Lines of business</dt><dd>9</dd></div>
-            </dl>
-          </aside>
+          <Stack />
         </section>
-
-        <section className="section" id="experience" aria-labelledby="experience-title">
-          <p className="eyebrow">Experience</p>
-          <h2 id="experience-title">Production CI/CD at Accenture</h2>
-          <p className="section-copy">Associate Software Engineer since September 2024. On the CloudBees CI / Jenkins platform team since May 2025.</p>
-          <div className="work-grid">
-            {experience.map(([title, description]) => (
-              <article key={title}><h3>{title}</h3><p>{description}</p></article>
+        <div className="metrics">
+          {metrics.map(([v, n], i) => (
+            <div key={n}>
+              <small>{i === 3 ? "Personal" : "Team scope"}</small>
+              <strong>{v}</strong>
+              {n}
+            </div>
+          ))}
+        </div>
+        <section id="experience">
+          <Heading index={1}>Enterprise experience</Heading>
+          <article>
+            <div className="line">
+              <h3>Associate Software Engineer · Accenture</h3>
+              <small>Sep 2024 – Present</small>
+            </div>
+            <p>
+              Bengaluru, India · I started in AWS Data Engineering and moved
+              into CloudBees CI and Jenkins platform engineering.
+            </p>
+          </article>
+          <div className="grid">
+            {domains.map(([title, text]) => (
+              <div key={title}>
+                <h4>{title}</h4>
+                <p>{text}</p>
+              </div>
             ))}
           </div>
+          <aside>
+            Across the wider migration, teams worked with approximately 550
+            repositories and 2,050 jobs. The team also audited 39
+            vendor-unsupported Jenkins plugins for dependencies and
+            replacements.
+          </aside>
         </section>
-
-        <section className="section" id="projects" aria-labelledby="projects-title">
-          <p className="eyebrow">Selected projects</p>
-          <h2 id="projects-title">Projects in DevOps &amp; AI</h2>
-          <div className="projects">
-            <article className="project featured">
-              <p className="status">Completed desktop application</p>
-              <h3>Violet Companion</h3>
-              <p>I built a desktop companion that accepts speech or text. Groq Whisper transcribes the speaker, Gemini handles conversation, and Kokoro-82M synthesizes the reply locally. The React interface renders a VRM avatar inside a native Tauri app.</p>
-              <p className="stack">Rust · Tauri v2 · React · TypeScript · Three-VRM · Gemini Live</p>
-            </article>
-            <article className="project">
-              <p className="status">Live MVP</p>
-              <h3>AI Portfolio Agent</h3>
-              <p>I built this assistant with Next.js and FastAPI. For open-ended questions, it uses Gemini embeddings to find relevant profile documents, streams the answer and shows which sources it consulted.</p>
-              <p className="stack">Next.js · FastAPI · Gemini · RAG</p>
-              <div className="project-links"><a href="#ai">Try the assistant</a><a href="https://github.com/yogishreddy/yogish-portfolio">Source on GitHub</a></div>
-            </article>
-            <article className="project">
-              <p className="status">Core pipeline implemented</p>
-              <h3>Daily Shorts Automation</h3>
-              <p>I built a Python pipeline that turns a script into a narrated vertical video. Edge-TTS generates the narration, FFmpeg combines audio and visuals, and frame checks flag black or frozen sequences before publication.</p>
-              <p className="stack">Python · FFmpeg · Edge-TTS · GitHub Actions · YouTube Data API v3</p>
-            </article>
+        <section id="projects">
+          <Heading index={2}>Featured projects</Heading>
+          <p>Independent software and automation projects</p>
+          <div className="grid">
+            {projects.map((p) => (
+              <article key={p.title}>
+                <small className={p.status.startsWith("In") ? "amber" : ""}>
+                  ● {p.status}
+                </small>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <p>{p.design}</p>
+                <div className="tech">{p.stack}</div>
+                <div className="actions">
+                  {p.demo && <a href="#assistant">Live demo ↗</a>}
+                  {p.repo && <a href={p.repo}>GitHub ↗</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+          <details>
+            <summary>Experimental &amp; earlier projects</summary>
+            <p>
+              <a href={github + "/santha-grocery-assistant"}>Santha ↗</a> is a
+              Telugu voice-first grocery assistant built with Python and Docker
+              Compose. It was a Round 2 submission for the Build for Bharat
+              &amp; GeeksforGeeks × OpenAI Build with Codex Challenge.
+            </p>
+            <p>
+              <strong>GraphicCore AI · Concept</strong> — An anime and
+              graphic-content discovery app planned with React, Python,
+              PostgreSQL, pgvector, AniList API and AWS.
+            </p>
+            <p>
+              Earlier work includes an Enterprise Task Management System (.NET
+              Core Web API, SQL Server/MySQL, JWT, React, EC2), an AWS
+              Serverless Data Pipeline (S3, Lambda, Glue, Athena), a Grey Wolf
+              final-year project and a college website.
+            </p>
+          </details>
+        </section>
+        <section id="skills">
+          <Heading index={3}>Technical skills</Heading>
+          {skills.map(([name, ...items]) => (
+            <div className="row" key={name}>
+              <h4>{name}</h4>
+              <div>
+                {items.map((item) => (
+                  <p key={item}>{item}</p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+        <section id="education">
+          <Heading index={4}>Certifications &amp; education</Heading>
+          {certifications.map(([name, date]) => (
+            <div className="line credential" key={name}>
+              {name}
+              <small>{date}</small>
+            </div>
+          ))}
+          <article>
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <p>
+              N.B.K.R. Institute of Science and Technology · 2020–2024 · CGPA
+              8.0 / 10
+            </p>
+          </article>
+        </section>
+        <section id="labs">
+          <Heading index={5}>Hands-on labs &amp; learning</Heading>
+          <div className="grid">
+            <div>
+              <h4>Completed Docker labs</h4>
+              <p>
+                I containerized a Python HTTP server with /, /health and /about
+                routes. I wrote Dockerfiles using FROM, WORKDIR, COPY and CMD,
+                built and tagged images, mapped ports, ran detached containers,
+                inspected logs and rebuilt after code changes.
+              </p>
+            </div>
+            <div>
+              <h4>Active roadmap</h4>
+              <p>
+                I’m practicing Kubernetes deployments, Terraform, Jenkins
+                pipelines, EC2, EKS, SSM, Linux administration, Docker
+                networking and storage, SonarQube and AI-assisted incident
+                investigation.
+              </p>
+            </div>
           </div>
         </section>
-
-        <section className="section credentials" id="skills" aria-labelledby="skills-title">
-          <div>
-            <p className="eyebrow">Skills</p>
-            <h2 id="skills-title">Tools I work with</h2>
-            <dl className="tools">
-              <div><dt>Platform operations</dt><dd>CloudBees CI, Jenkins, GitHub, Docker, AWS EC2, EKS, ECR and Systems Manager</dd></div>
-              <div><dt>Automation</dt><dd>Python, Bash, working knowledge of Terraform and Helm</dd></div>
-              <div><dt>AI projects</dt><dd>Gemini, embeddings, RAG, FastAPI and Next.js</dd></div>
-            </dl>
+        <section id="contact">
+          <Heading index={6}>Contact me</Heading>
+          <p>
+            I’m interested in platform, DevOps, cloud, SRE, forward deployed
+            engineering, applied AI, AI infrastructure and MLOps roles.
+          </p>
+          <div className="actions">
+            <a href={"mailto:" + email}>{email}</a>
+            <a href="tel:+919391149229">+91 9391149229</a>
+            <a href={github}>GitHub ↗</a>
+            <span>LinkedIn / yogishreddy</span>
           </div>
-          <div>
-            <p className="eyebrow">Credentials</p>
-            <h2>Certifications &amp; education</h2>
-            <ul>{credentials.map((credential) => <li key={credential}>{credential}</li>)}</ul>
-            <p>B.Tech in Computer Science, NBKR Institute of Science &amp; Technology, 2024.</p>
-          </div>
-        </section>
-
-        <section className="section ai-section" id="ai" aria-labelledby="ai-title">
-          <div>
-            <p className="eyebrow">Portfolio assistant</p>
-            <h2 id="ai-title">Ask about my work</h2>
-            <p className="section-copy">Explore my Accenture experience, project progress, skills or credentials. You can ask follow-up questions in the same chat.</p>
-          </div>
-          <PortfolioChat />
         </section>
       </main>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <div><h2>Get in touch</h2><p>Yogish Reddy Dwarampudi</p></div>
-          <div className="actions"><a href="mailto:yogishreddy2002@gmail.com">Email</a><a href="https://www.linkedin.com/in/yogishreddy">LinkedIn</a><a href="https://github.com/yogishreddy">GitHub</a></div>
-        </div>
-      </footer>
     </>
   );
 }

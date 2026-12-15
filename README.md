@@ -1,0 +1,17 @@
+# Yogish Reddy Dwarampudi — portfolio
+
+The Next.js frontend and FastAPI service deploy separately. The verified professional profile in backend/knowledge/documents.json supersedes older profile notes in AGENTS.md. Update the page data and downloadable résumé when facts change.
+
+## Frontend
+
+Run npm ci, npm run lint, npm run build and npm start from frontend. NEXT_PUBLIC_CHAT_URL defaults to the Render API /chat endpoint. Set it at build time for a different deployment.
+
+## Backend
+
+From backend install requirements.txt and configure GEMINI_API_KEY on the server. GEMINI_MODEL optionally selects the generation model. Run uvicorn main:app locally or bind to the hosting platform's port.
+
+After changing knowledge/documents.json run python build_index.py from backend. Commit the refreshed index with the documents. The service checks for stale content. Run python -m unittest test_portfolio for offline checks and python -m eval.eval_retriever for live retrieval evaluation.
+
+Query rewriting resolves follow-ups. The retriever combines Gemini cosine similarity (0.70 minimum for semantic-only results) with document keywords. Common questions select retrieved documents directly. Otherwise Gemini selects source IDs and the server streams only the corresponding verified passages, with numbered citations, over NDJSON. An empty selection means the information is undocumented. A generation outage signals an error for retry.
+
+The bundled 768-dimensional index is sufficient for 22 documents. For shared PostgreSQL search, configure PORTFOLIO_VECTOR_URL for a dedicated database with pgvector available. Run python sync_vectors.py after indexing to replace the portfolio_documents table contents transactionally. If the database is unavailable or out of sync the service uses the bundled vectors. No database is required for the default deployment.

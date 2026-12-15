@@ -4,3 +4,4 @@ python-dotenv
 pydantic
 requests
 google-genai
+psycopg[binary]>=3.2,<4

@@ -1,16 +1,10 @@
-export const profile = {
-  name: "Yogish",
-  title: "Cloud & DevOps Engineer",
-  tagline: "Building systems at the intersection of cloud, automation and AI.",
-
-  summary:
-    "Cloud and DevOps engineer working with CI/CD infrastructure and exploring AI engineering, agentic systems and intelligent automation.",
-
-  focus: [
-    "Cloud Infrastructure",
-    "DevOps & CI/CD",
-    "AI Engineering",
-    "Agentic AI",
-    "Platform Engineering",
+export const github = "https://github.com/yogishreddy";
+export const email = "yogishreddy2002@gmail.com";
+export const certifications = [
+  [
+    "Google Cloud Certified – Professional Machine Learning Engineer",
+    "May 2025",
   ],
-};
+  ["Google Cloud Certified – Professional Data Engineer", "April 2025"],
+  ["GitHub Copilot Certification", ""],
+];

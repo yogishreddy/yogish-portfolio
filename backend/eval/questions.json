@@ -1,75 +1,86 @@
 [
-   { "question": "What is Yogish's current experience?",
-   "expected_documents":[
-    "experience-accenture"  ]
-},
-
-{
-  "question": "What cybersecurity internship did Yogish complete?",
-  "expected_documents": [
-    "supraja-internship"
-  ]
-
-},
-{
-  "question": "What AI projects is Yogish currently building?",
-  "expected_documents": [
-    "project-ai-portfolio",
-    "project-ai-sre"
-  ]
-},
-{
-    "question": "What did Yogish study for his bachelor's degree?",
+  {
+    "question": "What has Yogish built with AI?",
     "expected_documents": [
-      "education"
+      "projects"
     ]
   },
   {
     "question": "What does Yogish do at Accenture?",
     "expected_documents": [
-      "experience-accenture",
-      "accenture-responsibilities"
+      "scale"
     ]
   },
   {
-    "question": "What are Yogish's projects?",
-    "expected_documents":[
-        "project-ai-portfolio",
-        "project-ai-sre",
-        "project-graphiccore",
-        "college-website",
-        "college-project-grey-wolf"
+    "question": "How does Violet work?",
+    "expected_documents": [
+      "violet"
     ]
   },
   {
-  "question": "What was Yogish's final year project?",
-  "expected_documents": [
-    "college-project-grey-wolf"
-  ]
-},
-{
-    "question":"What did Yogish do during his cybersecurity internship?",
-    "expected_documents":[
-        "supraja-internship"
+    "question": "Which projects use FFmpeg?",
+    "expected_documents": [
+      "shorts"
     ]
-},
-{
-    "question":"How does Yogish's AI portfolio assistant work?",
-    "expected_documents":[
-        "project-ai-portfolio"
+  },
+  {
+    "question": "What are his certifications?",
+    "expected_documents": [
+      "certs"
     ]
-},
-{
-    "question":"What certifications does Yogish have?",
-    "expected_documents":[
-        "certifications"
+  },
+  {
+    "question": "Does he use Terraform in production?",
+    "expected_documents": [
+      "labs"
     ]
-},
-{
-    "question":"What Jenkins and CloudBees CI work does Yogish do?",
-    "expected_documents":[
-        "experience-accenture",
-        "accenture-responsibilities"
+  },
+  {
+    "question": "How many controllers?",
+    "expected_documents": [
+      "scale"
     ]
-}
+  },
+  {
+    "question": "What did he do with Ansible?",
+    "expected_documents": [
+      "production"
+    ]
+  },
+  {
+    "question": "Is the AI SRE prototype deployed?",
+    "expected_documents": [
+      "sre"
+    ]
+  },
+  {
+    "question": "Describe his Kubernetes experience",
+    "expected_documents": [
+      "eks"
+    ]
+  },
+  {
+    "question": "What did the plugins audit cover?",
+    "expected_documents": [
+      "migration"
+    ]
+  },
+  {
+    "question": "How does the chatbot use RAG?",
+    "expected_documents": [
+      "portfolio"
+    ]
+  },
+  {
+    "question": "Has he used Datadog?",
+    "expected_documents": [
+      "ops"
+    ]
+  },
+  {
+    "question": "What is his CGPA?",
+    "expected_documents": [
+      "education"
+    ]
+  }
 ]
