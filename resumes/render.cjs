@@ -1,60 +1,45 @@
 const { chromium } = require("playwright-core");
 const fs = require("node:fs");
-const roles = JSON.parse(fs.readFileSync("frontend/data/roles.json", "utf8"));
-const base = fs.readFileSync("resumes/base.html", "utf8");
-const bullets = base.match(/<li>.*?<\/li>/g);
-const projects = base
-  .split("<h2>Independent projects</h2>")[1]
-  .split("<h2>Production skills")[0]
-  .trim()
-  .split(/\n(?=<h3>)/);
-projects.push(
-  "<h3>Santha — Telugu Voice Assistant for Grocery Shopping · Challenge submission</h3>Built a Telugu voice-first grocery assistant with Python and Docker Compose for Round 2 of the Build for Bharat &amp; GeeksforGeeks × OpenAI Build with Codex Challenge.",
-);
+const roles = require("../frontend/data/roles.json");
+const template = fs.readFileSync("resumes/base.html", "utf8");
+
 (async () => {
-  const b = await chromium.launch({ channel: "chrome" });
+  const browser = await chromium.launch({ channel: "chrome" });
+  const outputs = new Map();
   try {
-    const p = await b.newPage();
-    await p.setContent(base);
-    await p.pdf({
-      preferCSSPageSize: true,
-      path: "frontend/public/Yogish-Reddy-Dwarampudi.pdf",
-    });
-    for (const r of roles) {
-      const html = base
-        .replace("DevOps &amp; AI Engineer", r.title)
-        .replace(
-          "<strong>DevOps &amp; AI Engineer</strong>",
-          "<strong>Target role · " + r.title + "</strong>",
-        )
-        .replace(
-          "<h2>Professional experience",
-          '<p style="margin:12px 0 0">' +
-            r.summary +
-            "</p><h2>Professional experience",
-        )
-        .replace(
-          /<ul>.*?<\/ul>/s,
-          "<ul>" + r.order.map((i) => bullets[i]).join("") + "</ul>",
-        )
-        .replace(
-          /<h2>Independent projects.*?<h2>Production skills/s,
-          "<h2>Selected independent projects</h2>" +
-            r.projects.map((i) => projects[i]).join("") +
-            "<h2>Production skills",
-        )
-        .replace("14px/1.41", "14px/1.37");
-      await p.setContent(html);
-      const pdf = await p.pdf({
-        preferCSSPageSize: true,
-        path: "frontend/public/Yogish-Reddy-" + r.slug + ".pdf",
-      });
-      console.log(
-        r.slug,
-        pdf.toString("latin1").match(/\/Type \/Page\b/g)?.length,
-      );
+    const page = await browser.newPage();
+    for (const role of roles) {
+      await page.setContent(template);
+      await page.evaluate(({ title, summary, order, projects, slug }) => {
+        document.title += " | " + title;
+        document.getElementById("focus").textContent = title;
+        document.getElementById("summary").textContent = summary;
+        for (const [id, keys] of [
+          ["work", order],
+          ["projects", projects],
+        ]) {
+          const container = document.getElementById(id);
+          const children = keys.map((key) =>
+            container.querySelector("#" + key),
+          );
+          if (children.includes(null)) throw Error("Missing item in " + id);
+          container.replaceChildren(...children);
+        }
+        if (["applied-ai", "forward-deployed", "mlops"].includes(slug)) {
+          document
+            .getElementById("skills")
+            .before(document.getElementById("independent"));
+        }
+      }, role);
+      const pdf = await page.pdf({ preferCSSPageSize: true, tagged: true });
+      const count = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length;
+      console.log(role.slug, count);
+      if (count !== 1) process.exitCode = 1;
+      outputs.set("frontend/public/Yogish-Reddy-" + role.slug + ".pdf", pdf);
     }
+    if (!process.exitCode)
+      for (const [path, pdf] of outputs) fs.writeFileSync(path, pdf);
   } finally {
-    await b.close();
+    await browser.close();
   }
 })();

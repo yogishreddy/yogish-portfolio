@@ -1,57 +1,104 @@
 [
   {
+    "slug": "Dwarampudi",
+    "title": "DevOps & Platform Engineering",
+    "summary": "Software engineer with 2+ years at Accenture, specializing in Jenkins platform support, AWS build infrastructure and Python automation. Independent projects span AI search, voice and video.",
+    "order": [
+      "ci",
+      "python",
+      "eks",
+      "monitor",
+      "migration"
+    ],
+    "projects": [
+      "portfolio",
+      "shorts",
+      "violet"
+    ]
+  },
+  {
     "slug": "platform",
-    "label": "DevOps & Platform",
-    "title": "DevOps Engineer / Platform Engineer",
-    "summary": "I support enterprise CI/CD at Accenture. I troubleshoot Jenkins builds across VM and EKS agents and write Python tools for controller log analysis and AWS inventory.",
-    "evidence": "For agent failures, I investigate connectivity, locked workspaces and stale files. I also support the move from JNLP to WebSocket and validate hardened build images after upgrades.",
-    "link": "experience",
-    "cta": "Explore platform work",
-    "order": [0, 1, 2, 4, 3],
-    "projects": [2, 0, 3]
+    "title": "DevOps & Platform Engineering",
+    "summary": "Software engineer with 2+ years at Accenture and hands-on experience supporting Jenkins build agents on virtual machines and Kubernetes, automating platform operations and validating upgrades.",
+    "order": [
+      "ci",
+      "python",
+      "eks",
+      "migration",
+      "access"
+    ],
+    "projects": [
+      "shorts",
+      "portfolio",
+      "sre"
+    ]
   },
   {
     "slug": "cloud",
-    "label": "Cloud & SRE",
-    "title": "Cloud Engineer / Site Reliability Engineer",
-    "summary": "I support Amazon EKS build workloads at Accenture, investigate pod provisioning failures and maintain Datadog dashboards and high-memory alerts.",
-    "evidence": "My reliability work also includes S3 build history recovery, Windows and Linux image maintenance, and Python automation for incident workflows. My independent Jenkins Build Failure Analysis Agent is in development.",
-    "link": "sre",
-    "cta": "View Jenkins analysis prototype",
-    "order": [2, 3, 1, 4, 0],
-    "projects": [3, 2, 0]
+    "title": "Cloud Engineering & Site Reliability",
+    "summary": "Software engineer with 2+ years at Accenture and experience investigating Amazon EKS build failures, monitoring Kubernetes workloads in Datadog and automating incident workflows.",
+    "order": [
+      "eks",
+      "monitor",
+      "python",
+      "migration",
+      "ci"
+    ],
+    "projects": [
+      "shorts",
+      "portfolio",
+      "sre"
+    ]
   },
   {
     "slug": "applied-ai",
-    "label": "Applied AI",
-    "title": "Applied AI Engineer",
-    "summary": "I build AI applications independently, from a live retrieval system with source citations to a desktop voice assistant. My production work at Accenture focuses on CI/CD and Python automation.",
-    "evidence": "In this portfolio, FastAPI retrieves evidence from 22 documents. Gemini selects source IDs for open-ended questions. The server streams verified passages so recruiters can check each answer.",
-    "link": "assistant",
-    "cta": "Try the live assistant",
-    "order": [1, 0, 2, 3, 4],
-    "projects": [0, 1, 2]
+    "title": "Applied AI Engineering",
+    "summary": "Software engineer with 2+ years at Accenture and independent experience building retrieval systems, voice assistants and automated video pipelines with Python and Gemini.",
+    "order": [
+      "python",
+      "ci",
+      "eks",
+      "monitor",
+      "access"
+    ],
+    "projects": [
+      "portfolio",
+      "violet",
+      "shorts"
+    ]
   },
   {
     "slug": "mlops",
-    "label": "AI Infrastructure & MLOps",
-    "title": "AI Infrastructure Engineer / MLOps Engineer",
-    "summary": "I bring production experience with Jenkins, EKS build agents and Docker image validation to AI infrastructure roles. My independent AI work includes embedding search and pipeline quality checks.",
-    "evidence": "Daily Shorts checks generated video for black and frozen frames. My portfolio tests retrieval against sample questions. I hold Google Cloud ML and Data Engineer certifications and am building toward production ML operations.",
-    "link": "shorts",
-    "cta": "See pipeline checks",
-    "order": [2, 0, 3, 1, 4],
-    "projects": [0, 2, 3]
+    "title": "AI Infrastructure & MLOps",
+    "summary": "Software engineer with 2+ years at Accenture and production experience with Jenkins, EKS and Docker. Independent work includes testing AI retrieval and video generation pipelines.",
+    "order": [
+      "eks",
+      "ci",
+      "monitor",
+      "python",
+      "migration"
+    ],
+    "projects": [
+      "portfolio",
+      "shorts",
+      "sre"
+    ]
   },
   {
     "slug": "forward-deployed",
-    "label": "Forward Deployed",
-    "title": "Forward Deployed Engineer",
-    "summary": "I turn recurring operational tasks into Python tools at Accenture. Independently, I build applications that connect user interfaces, APIs and AI models to solve specific user problems.",
-    "evidence": "For recruiters, I built a portfolio assistant that answers follow-up questions with citations. For Telugu-speaking shoppers, I built Santha, a voice-first grocery assistant using Python and Docker Compose.",
-    "link": "santha",
-    "cta": "Explore Santha on GitHub",
-    "order": [1, 0, 3, 2, 4],
-    "projects": [0, 4, 1]
+    "title": "Forward Deployed Engineering",
+    "summary": "Software engineer with 2+ years at Accenture automating operational workflows and supporting CI/CD. Independent projects include voice and search tools for shoppers and recruiters.",
+    "order": [
+      "python",
+      "ci",
+      "access",
+      "monitor",
+      "eks"
+    ],
+    "projects": [
+      "portfolio",
+      "santha",
+      "violet"
+    ]
   }
 ]

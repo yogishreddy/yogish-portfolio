@@ -1,34 +1,72 @@
-<!doctype html><meta charset="utf-8"><title>Yogish Reddy Dwarampudi | DevOps &amp; AI Engineer</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Yogish Reddy Dwarampudi</title>
 <style>
-@page{size:A4;margin:14mm 16mm}
-body{margin:0;font:14px/1.41 Arial;color:#1e303f}h1,h2,h3,p{margin:0}
-h1{font-size:32px;letter-spacing:-1px}h2{margin:17px 0 8px;color:#046958;text-transform:uppercase;letter-spacing:1.5px;font-size:14px;border-bottom:1px solid #aec8c4;padding-bottom:4px}
-h3{font-size:15px;margin:9px 0 2px}strong{color:#046958;font-size:18px}a{color:#046958}ul{padding-left:17px;margin:6px 0}li,p{margin-top:5px}span{float:right;font-weight:400;font-size:14px}
+@page { size: A4; margin: 13mm 14mm; }
+body { font: 10.5pt/1.32 Arial, sans-serif; color:#213244; margin:0; }
+h1,h2,h3,p,ul { margin:0; }
+h1 { font-size:24pt; line-height:1.15; color:#13283a; letter-spacing:-0.6pt; }
+#focus { color:#006556; font-weight:bold; font-size:13pt; margin:3pt 0 5pt; }
+a { color:#145b61; text-underline-offset:1.5pt; }
+#summary { margin-top:8pt; }
+h2 { font-size:11pt; color:#006556; border-bottom:0.7pt solid #9fbdb8; margin:10pt 0 5pt; padding-bottom:2pt; }
+h3 { font-size:11pt; color:#13283a; }
+h3:has(time),p:has(time) { display:flex; align-items:baseline; }
+time { margin-left: auto; font-size:10.5pt; font-weight:normal; }
+#scope { margin-top:3pt; }
+ul { padding-left:14pt; }
+li { padding-left:1pt; margin-top:3.5pt; }
+li::marker { color:#006556; }
+article { break-inside:avoid; margin-top:6pt; }
+article p { margin-top:1pt; }
+article a { font-size:10pt; font-weight:normal; }
+#skills p + p { margin-top:2pt; }
 </style>
-<h1>Yogish Reddy Dwarampudi</h1><strong>DevOps &amp; AI Engineer</strong>
-<p>Bengaluru, Karnataka, India &nbsp; | &nbsp; +91 9391149229 &nbsp; | &nbsp; yogishreddy2002@gmail.com<br>
-<a href="https://github.com/yogishreddy">github.com/yogishreddy</a> &nbsp; | &nbsp; <a href="https://yogishreddyportfolio.onrender.com/">yogishreddyportfolio.onrender.com</a></p>
-<h2>Professional experience</h2>
-<h3><span>Sep 2024 – Present</span>Accenture · Associate Software Engineer</h3>
-<p>Started in AWS Data Engineering and moved to CloudBees CI / Jenkins platform engineering. The team supports 300+ controllers and approximately 3,000 daily builds across 9 lines of business.</p>
-<ul>
-<li>Troubleshoot pipelines, GitHub webhooks, locked workspaces and agent connectivity on static VMs and ephemeral Amazon EKS pods. Support JNLP-to-WebSocket migrations.</li>
-<li>Write Python scripts to scan Jenkins controller logs and inventory AWS resources. Automate ServiceNow incident and change workflows and CyberArk access request templates.</li>
-<li>Investigate Kubernetes pod provisioning failures, maintain hardened Windows and Linux Docker build images, retire vulnerable base images and validate upgrades.</li>
-<li>Maintain Datadog dashboards and pod memory alerts. Support RBAC, Vault, Okta and Windows/Linux vulnerability remediation.</li>
-<li>Validate shared libraries and build history recovery within wider migration initiatives covering about 550 repositories and 2,050 jobs. The team audit covered 39 unsupported Jenkins plugins.</li></ul>
-<h2>Independent projects</h2>
-<h3>Portfolio Q&amp;A Assistant with Source Citations · Live</h3>
-Built a Next.js and FastAPI RAG application with Gemini embeddings, query rewriting, cosine search, pgvector support and streaming citations grounded in 22 documents.
-<h3>Violet — Desktop Voice Assistant with a 3D Avatar · Completed</h3>
-Connected a Rust/Tauri backend to React and Three-VRM for a desktop voice assistant. Integrated Groq Whisper, Gemini and local Kokoro-82M speech synthesis.
-<h3>Daily Shorts — Automated Video Production Pipeline · Completed</h3>
-Built a Python and GitHub Actions pipeline for scripting, narration, clip generation and FFmpeg assembly. Automated black and frozen frame checks. The project has 21 passing tests.
-<h3>Jenkins Build Failure Analysis Agent · In development</h3>
-Designing a LangGraph workflow to classify failed builds, cite log evidence and request human approval.
-<h2>Production skills</h2>
-CloudBees CI, Jenkins, Python, Bash, Ansible Tower, GitHub, AWS (EKS, EC2, S3, IAM, SSM, Lambda), Docker, Kubernetes build agents, Linux, Windows Server, Datadog, Jira, ServiceNow
-<h2>Certifications &amp; education</h2>
-Google Cloud Certified – Professional Machine Learning Engineer · May 2025<br>
-Google Cloud Certified – Professional Data Engineer · April 2025 &nbsp; | &nbsp; GitHub Copilot Certification
-<p><b>B.Tech in Computer Science and Engineering</b> · 2020–2024<br>N.B.K.R. Institute of Science and Technology · CGPA 8.0 / 10</p>
+<body>
+<h1>Yogish Reddy Dwarampudi</h1>
+<p id="focus"></p>
+<p>Bengaluru, India &nbsp; | &nbsp; <a href="mailto:yogishreddy2002@gmail.com">yogishreddy2002@gmail.com</a> &nbsp; | &nbsp; <a href="tel:+919391149229">+91 9391149229</a></p>
+<p><a href="https://github.com/yogishreddy">github.com/yogishreddy</a> &nbsp; | &nbsp; <a href="https://yogishreddyportfolio.onrender.com/">yogishreddyportfolio.onrender.com</a></p>
+<p id="summary"></p>
+<h2>Professional Experience</h2>
+<h3>Accenture &nbsp; | &nbsp; Associate Software Engineer <time>Sep 2024 – Present</time></h3>
+<p id="scope">CloudBees CI team scope — 9 lines of business, <b>300+ Jenkins controllers</b> and <b>~3,000 daily builds</b>.</p>
+<ul id="work">
+<li id="ci">Diagnose failed Jenkins pipelines on virtual machines and Amazon EKS pods by tracing agent disconnects, GitHub webhook failures and workspace locks.</li>
+<li id="python">Write Python scripts to scan Jenkins controller logs and inventory AWS resources. Automate ServiceNow incident and change workflows and CyberArk access request templates.</li>
+<li id="eks">Investigate Kubernetes pod provisioning failures on EKS. Maintain Windows and Linux Docker build images, replace vulnerable base images and validate upgrades.</li>
+<li id="monitor">Maintain Datadog dashboards and high-memory alerts to help investigate production incidents affecting Kubernetes build agents.</li>
+<li id="migration">Validate shared libraries and support S3 build history recovery as part of a wider migration covering approximately 550 repositories and 2,050 jobs.</li>
+<li id="access">Support role-based access control and credential integrations with CyberArk, HashiCorp Vault and Okta. Support Windows and Linux vulnerability remediation.</li>
+</ul>
+<section id="skills">
+<h2>Technical Skills</h2>
+<p><b>CI/CD and automation</b> &nbsp; Jenkins, CloudBees CI, Python, Bash, Ansible, Ansible Tower, GitHub</p>
+<p><b>Infrastructure</b> &nbsp; AWS (EKS, EC2, S3, IAM, SSM), Kubernetes, Docker, Linux, Windows Server</p>
+<p><b>Monitoring and access</b> &nbsp; Datadog, CyberArk, HashiCorp Vault, Okta, RBAC, ServiceNow</p>
+</section>
+<section id="independent">
+<h2>Selected Independent Projects</h2>
+<div id="projects">
+<article id="portfolio"><h3>RAG Portfolio Assistant with Source Citations &nbsp; <a href="https://yogishreddyportfolio.onrender.com/#assistant">Live demo</a> &nbsp; <a href="https://github.com/yogishreddy/yogish-portfolio">Source code</a></h3>
+<p>Built a retrieval-augmented generation (RAG) app with FastAPI and Next.js. It ranks 22 documents using Gemini embeddings and cosine similarity, then streams answers with source citations.</p></article>
+<article id="shorts"><h3>Daily Shorts — Automated Video Generation Pipeline</h3>
+<p>Automated scripting, narration and FFmpeg video assembly with Python and GitHub Actions. Added checks for black and frozen frames. The pipeline has 21 passing tests.</p></article>
+<article id="violet"><h3>Violet — Real-Time Desktop Voice Assistant</h3>
+<p>Built a Rust and Tauri desktop app with a React interface and interactive 3D avatar. Connected Groq Whisper, Gemini and local Kokoro-82M speech synthesis for spoken conversations.</p></article>
+<article id="sre"><h3>Jenkins Build Log Analyzer — In development</h3>
+<p>Designing a Python and LangGraph workflow to classify build failures, cite supporting log lines and send proposed fixes to a human reviewer.</p></article>
+<article id="santha"><h3>Santha — Telugu Grocery Shopping Assistant &nbsp; <a href="https://github.com/yogishreddy/santha-grocery-assistant">Source code</a></h3>
+<p>Built a Telugu grocery assistant with Python and Docker Compose for Round 2 of the Build for Bharat &amp; GeeksforGeeks × OpenAI Build with Codex Challenge.</p></article>
+</div>
+</section>
+<h2>Certifications</h2>
+<p>Google Cloud Certified – Professional Machine Learning Engineer <time>May 2025</time></p>
+<p>Google Cloud Certified – Professional Data Engineer <time>Apr 2025</time></p>
+<p>GitHub Copilot Certification</p>
+<h2>Education</h2>
+<p><b>B.Tech in Computer Science and Engineering</b> <time>2020 – 2024</time></p>
+<p>N.B.K.R. Institute of Science and Technology &nbsp; | &nbsp; CGPA 8.0 / 10</p>
+</body>
+</html>
