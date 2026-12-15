@@ -69,3 +69,26 @@ class PortfolioTests(unittest.TestCase):
                 self.assertEqual(answer.count("\n\n"), 2)
         self.assertIn("Datadog", self.answer("What makes Yogish a fit for SRE roles?"))
         self.assertFalse(retriever.role_evidence("Did he run MLOps in production?"))
+
+    def test_applied_ai_fit_variations(self, _):
+        with patch.object(main.client.models, "generate_content") as generate:
+            for question in [
+                "is he good fit for applied ai engineer role",
+                "Would he be a good match for an Applied AI position?",
+                "Is Yogish suitable for the applied AI engineer role?",
+                "Is he a strong candidate for applied AI?",
+                "Why should we hire him for applied AI engineering?",
+                "IS HE  GOOD FIT FOR APPLIED-AI ENGINEER ROLE??",
+            ]:
+                with self.subTest(question=question):
+                    reply = self.answer(question)
+                    self.assertIn("good fit for Applied AI", reply)
+                    self.assertIn("independent projects", reply)
+                    self.assertIn("Gemini", reply)
+                    self.assertIn("Violet", reply)
+                    self.assertIn("Daily Shorts", reply)
+            generate.assert_not_called()
+        for q in ["Is he good fit for senior applied AI engineer role?",
+                  "Is he good fit for applied AI engineer role requiring 5 years?",
+                  "What is his salary as an Applied AI Engineer?"]:
+            self.assertFalse(retriever.role_evidence(q))

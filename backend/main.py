@@ -145,6 +145,23 @@ def select_sources(question, results):
         return None
 
 
+# Assess only the scope supported by the selected sources.
+ROLE_INTROS = {
+    "ci": "Yogish is a good fit for DevOps and platform roles focused on enterprise CI/CD and automation.",
+    "eks": "His experience is relevant to cloud roles focused on AWS build infrastructure and operational tooling.",
+    "ops": "His monitoring and troubleshooting work is relevant to SRE roles, particularly for CI/CD platforms.",
+    "portfolio": "Yes, Yogish is a good fit for Applied AI Engineer roles focused on building applications with existing models. His AI work comes from independent projects.",
+    "automation": "His operational tooling and independent applications show skills relevant to forward deployed engineering. A client-facing deployment role is not documented.",
+}
+
+
+def role_intro(documents):
+    if documents[0]["id"] == "eks" and documents[1]["id"] == "portfolio":
+        return ("His CI/CD experience and independent AI work are relevant to AI infrastructure "
+                "and MLOps roles. Production ML model operations are not documented.")
+    return ROLE_INTROS[documents[0]["id"]]
+
+
 def events(request):
     question = request.message.strip()
     selected = []
@@ -168,8 +185,14 @@ def events(request):
     ]}) + "\n"
     if not selected:
         yield json.dumps({"type": "token", "content": UNKNOWN}) + "\n"
+    ids = tuple(doc["id"] for doc in selected)
+    is_role = bool(ids) and ids == role_evidence(question)
     for i, doc in enumerate(selected, 1):
-        text = ("\n\n" if i > 1 else "") + f"{doc['title']} [{i}]\n{doc['content']}"
+        if is_role:
+            prefix = role_intro(selected) + "\n" if i == 1 else "\n\n"
+            text = prefix + f"• {doc['role_summary']} [{i}]"
+        else:
+            text = ("\n\n" if i > 1 else "") + f"{doc['title']} [{i}]\n{doc['content']}"
         for piece in re.findall(r"\s+|\S+\s*", text):
             yield json.dumps({"type": "token", "content": piece}) + "\n"
     yield json.dumps({"type": "done"}) + "\n"

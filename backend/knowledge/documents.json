@@ -25,42 +25,48 @@
     "category": "experience",
     "title": "Accenture team scope",
     "keywords": "accenture|controllers|scale|builds per day|lines of business|repositories|repos|550|300|migration|jobs|responsibilities",
-    "content": "Yogish supports CloudBees CI and Jenkins as part of Accenture’s platform team. The team environment spans 9 lines of business, 300+ controllers and approximately 3,000 builds daily. Wider AWS and CI/CD migration initiatives cover about 550 repositories and 2,050 jobs. These are team figures. Sole ownership is not documented."
+    "content": "Yogish supports CloudBees CI and Jenkins as part of Accenture’s platform team. The team environment spans 9 lines of business, 300+ controllers and approximately 3,000 builds daily. Wider AWS and CI/CD migration initiatives cover about 550 repositories and 2,050 jobs. These are team figures. Sole ownership is not documented.",
+    "role_summary": "His team supports 300+ controllers and about 3,000 daily builds across nine lines of business."
   },
   {
     "id": "ci",
     "category": "experience",
     "title": "CI/CD platform engineering",
     "keywords": "jenkins|cloudbees|pipelines|agents|websocket|jnlp|webhooks|workspaces|accenture",
-    "content": "At Accenture, Yogish supports Jenkins pipelines on static VM and ephemeral EKS agents. He investigates failed builds, agent connectivity, GitHub webhooks, credentials, locked workspaces and stale .lck files. He supports JNLP-to-WebSocket migrations."
+    "content": "At Accenture, Yogish supports Jenkins pipelines on static VM and ephemeral EKS agents. He investigates failed builds, agent connectivity, GitHub webhooks, credentials, locked workspaces and stale .lck files. He supports JNLP-to-WebSocket migrations.",
+    "role_summary": "At Accenture, he troubleshoots Jenkins pipelines, agent connectivity and webhook failures across static VMs and ephemeral EKS agents."
   },
   {
     "id": "automation",
     "category": "experience",
     "title": "Python automation",
     "keywords": "python|automation|scripts|inventory|servicenow|logs|cyberark",
-    "content": "At Accenture, Yogish writes Python scripts to scan Jenkins controller logs and collect AWS resource inventories. He automates ServiceNow incident and change workflows and CyberArk access request templates."
+    "content": "At Accenture, Yogish writes Python scripts to scan Jenkins controller logs and collect AWS resource inventories. He automates ServiceNow incident and change workflows and CyberArk access request templates.",
+    "role_summary": "He writes Python scripts to scan controller logs and collect AWS resource inventories, and automates ServiceNow workflows."
   },
   {
     "id": "eks",
     "category": "experience",
     "title": "Containers and build agents",
     "keywords": "kubernetes|eks|docker|images|pods|containers",
-    "content": "Yogish’s production Kubernetes work at Accenture focuses on ephemeral Amazon EKS build agents. He investigates pod provisioning and build failures, maintains hardened Windows and Linux Docker agent images, retires vulnerable base images and validates upgrades. Cluster ownership is not documented."
+    "content": "Yogish’s production Kubernetes work at Accenture focuses on ephemeral Amazon EKS build agents. He investigates pod provisioning and build failures, maintains hardened Windows and Linux Docker agent images, retires vulnerable base images and validates upgrades. Cluster ownership is not documented.",
+    "role_summary": "He investigates provisioning and build failures on ephemeral Amazon EKS agents and validates hardened Docker images after upgrades."
   },
   {
     "id": "ops",
     "category": "experience",
     "title": "Observability and security",
     "keywords": "datadog|security|rbac|alerts|monitoring|vault|okta|vulnerabilities",
-    "content": "Yogish maintains Datadog dashboards and Kubernetes alerts, including high-memory alerts. He supports CyberArk, HashiCorp Vault, Okta, RBAC, Nexus and Puppet credential integrations and Windows/Linux vulnerability remediation."
+    "content": "Yogish maintains Datadog dashboards and Kubernetes alerts, including high-memory alerts. He supports CyberArk, HashiCorp Vault, Okta, RBAC, Nexus and Puppet credential integrations and Windows/Linux vulnerability remediation.",
+    "role_summary": "He maintains Datadog dashboards and Kubernetes high-memory alerts at Accenture."
   },
   {
     "id": "migration",
     "category": "experience",
     "title": "Migration and plugin review",
     "keywords": "plugins|audit|migration|recovery|s3|jira|sla|release notes",
-    "content": "Yogish supports GitHub-to-AWS migration validation, shared library compatibility, S3 build history recovery, FY26-Q3 release notes and Jira/ServiceNow SLA tracking. The team audit covered dependencies and replacements for 39 vendor-unsupported Jenkins plugins."
+    "content": "Yogish supports GitHub-to-AWS migration validation, shared library compatibility, S3 build history recovery, FY26-Q3 release notes and Jira/ServiceNow SLA tracking. The team audit covered dependencies and replacements for 39 vendor-unsupported Jenkins plugins.",
+    "role_summary": "He supports migration validation, shared library compatibility and S3 build history recovery."
   },
   {
     "id": "production",
@@ -88,35 +94,40 @@
     "category": "project",
     "title": "Portfolio Q&A Assistant with Source Citations",
     "keywords": "portfolio assistant|portfolio agent|rag|embeddings|chatbot|pgvector|citations|this assistant|how do you work|ai-powered portfolio assistant|portfolio q&a assistant with source citations|portfolio q&a|source citations",
-    "content": "Completed and live independent project. Next.js sends questions to FastAPI on Render. Query rewriting, Gemini embeddings, cosine similarity and relevance thresholds retrieve evidence from 22 professional documents. The assistant streams answers with inline citations. It supports PostgreSQL with pgvector and a local index. Demo https://yogishreddyportfolio.onrender.com/ and source https://github.com/yogishreddy/yogish-portfolio."
+    "content": "Completed and live independent project. Next.js sends questions to FastAPI on Render. Query rewriting, Gemini embeddings, cosine similarity and relevance thresholds retrieve evidence from 22 professional documents. The assistant streams answers with inline citations. It supports PostgreSQL with pgvector and a local index. Demo https://yogishreddyportfolio.onrender.com/ and source https://github.com/yogishreddy/yogish-portfolio.",
+    "role_summary": "Yogish built a live RAG assistant that uses Gemini embeddings to retrieve evidence from 22 documents and cites its sources."
   },
   {
     "id": "violet",
     "category": "project",
     "title": "Violet — Desktop Voice Assistant with a 3D Avatar",
     "keywords": "violet|avatar|whisper|kokoro|tauri|rust|voice pipeline|multimodal|violet companion|violet — desktop voice assistant with a 3d avatar",
-    "content": "Completed independent desktop assistant. A Rust/Tauri backend exposes IPC commands to React and TypeScript. Three-VRM renders an interactive 3D avatar. For real-time conversation, Groq Whisper transcribes speech, Gemini generates the reply and local Kokoro-82M synthesizes it."
+    "content": "Completed independent desktop assistant. A Rust/Tauri backend exposes IPC commands to React and TypeScript. Three-VRM renders an interactive 3D avatar. For real-time conversation, Groq Whisper transcribes speech, Gemini generates the reply and local Kokoro-82M synthesizes it.",
+    "role_summary": "For Violet, he connected Groq Whisper, Gemini and local Kokoro-82M speech synthesis for real-time voice conversations."
   },
   {
     "id": "shorts",
     "category": "project",
     "title": "Daily Shorts — Automated Video Production Pipeline",
     "keywords": "shorts|ffmpeg|video|wan|captions|edge-tts|21 tests|daily shorts automation|daily shorts — automated video production pipeline",
-    "content": "Completed independent Python and GitHub Actions pipeline. It discovers trends, scripts with Gemini, synthesizes narration with Edge-TTS, generates clips with Wan 2.1 and assembles captioned video with FFmpeg. Quality checks detect black and frozen frames. The project has 21 passing tests. Automated publishing is not documented."
+    "content": "Completed independent Python and GitHub Actions pipeline. It discovers trends, scripts with Gemini, synthesizes narration with Edge-TTS, generates clips with Wan 2.1 and assembles captioned video with FFmpeg. Quality checks detect black and frozen frames. The project has 21 passing tests. Automated publishing is not documented.",
+    "role_summary": "His Daily Shorts pipeline combines AI scripting, narration and video generation with automated checks for black or frozen frames."
   },
   {
     "id": "sre",
     "category": "project",
     "title": "Jenkins Build Failure Analysis Agent",
     "keywords": "ai sre|log analysis|langgraph|prototype|remediation agent|jenkins agent|in development|ai sre / jenkins log analysis agent|jenkins build failure analysis agent|build failure analysis|jenkins build failure|failed builds",
-    "content": "In development as an independent prototype. The proposed Python, FastAPI and LangGraph workflow would classify failed Jenkins logs, ground Gemini root-cause hypotheses in log evidence and route remediation for human approval. The design includes Docker, Jenkins and SonarQube. The agent is not documented as complete or deployed."
+    "content": "In development as an independent prototype. The proposed Python, FastAPI and LangGraph workflow would classify failed Jenkins logs, ground Gemini root-cause hypotheses in log evidence and route remediation for human approval. The design includes Docker, Jenkins and SonarQube. The agent is not documented as complete or deployed.",
+    "role_summary": "In development as an independent project, his Jenkins analysis agent is designed to cite log evidence and route remediation for human approval."
   },
   {
     "id": "santha",
     "category": "experimental",
     "title": "Santha — Telugu Voice Assistant for Grocery Shopping",
     "keywords": "santha|grocery|telugu|challenge|santha|santha — telugu voice assistant for grocery shopping",
-    "content": "Santha is a Telugu voice-first grocery assistant built with Python and Docker Compose. It was a Round 2 submission for the Build for Bharat & GeeksforGeeks × OpenAI Build with Codex Challenge. https://github.com/yogishreddy/santha-grocery-assistant"
+    "content": "Santha is a Telugu voice-first grocery assistant built with Python and Docker Compose. It was a Round 2 submission for the Build for Bharat & GeeksforGeeks × OpenAI Build with Codex Challenge. https://github.com/yogishreddy/santha-grocery-assistant",
+    "role_summary": "He built Santha, a Telugu voice assistant for grocery shopping, with Python and Docker Compose."
   },
   {
     "id": "concept",
@@ -144,7 +155,8 @@
     "category": "certification",
     "title": "Certifications",
     "keywords": "certifications|certified|certificates|copilot|gcp|google cloud|certs",
-    "content": "Yogish holds Google Cloud Certified – Professional Machine Learning Engineer (May 2025), Google Cloud Certified – Professional Data Engineer (April 2025) and GitHub Copilot Certification."
+    "content": "Yogish holds Google Cloud Certified – Professional Machine Learning Engineer (May 2025), Google Cloud Certified – Professional Data Engineer (April 2025) and GitHub Copilot Certification.",
+    "role_summary": "He is Google Cloud Certified as a Professional Machine Learning Engineer and Professional Data Engineer."
   },
   {
     "id": "labs",

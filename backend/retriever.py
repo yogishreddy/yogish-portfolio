@@ -109,23 +109,29 @@ ROLE_EVIDENCE = {
     r"platform|devops": ("ci", "automation", "scale"),
     r"cloud": ("eks", "automation", "migration"),
     r"sre|site reliability": ("ops", "eks", "sre"),
-    r"applied ai": ("portfolio", "violet", "shorts"),
+    r"applied ai|applied artificial intelligence": ("portfolio", "violet", "shorts"),
     r"ai infrastructure|mlops|ml ops": ("eks", "portfolio", "certs"),
     r"forward[ -]deployed|fde": ("automation", "santha", "portfolio"),
 }
 
 
 def role_evidence(query):
-    query = query.lower().strip(" ?!.")
+    # Normalize informal wording without turning specific factual questions
+    # (salary, seniority, production experience) into general endorsements.
+    query = " ".join(query.lower().replace("-", " ").split()).strip(" ?!.")
+    person = r"(?:he|yogish(?: reddy(?: dwarampudi)?)?|this candidate)"
+    fit = r"(?:a )?(?:(?:good|great|strong|right|suitable) )?(?:fit|match|candidate)"
+    intent = (
+        rf"(?:(?:is {person}|would {person} be|do you think {person} is) "
+        rf"(?:{fit}|suitable|qualified|well suited) (?:for|as)|"
+        rf"what makes (?:yogish|him) {fit} for|"
+        rf"(?:would|does) {person} (?:be a fit for|fit|suit)|"
+        r"what experience is relevant to|why (?:should (?:we|i) )?(?:hire|consider) (?:him|yogish) for|"
+        r"(?:show |describe )?(?:yogish['’]s |his )?experience (?:for|in))"
+    )
     for role, ids in ROLE_EVIDENCE.items():
-        title = rf"(?:{role})(?: engineer(?:ing)?)?(?: roles?| positions?)?"
-        if re.fullmatch(
-            r"(?:what makes (?:yogish|him) a (?:good |strong )?fit for |"
-            r"what experience is relevant to |why (?:hire|consider) (?:him|yogish) for |"
-            r"is (?:he|yogish) a (?:good |strong )?fit for |"
-            r"(?:show |describe )?(?:yogish.s |his )?experience (?:for|in) )"
-            rf"(?:(?:a|an) )?{title}", query
-        ):
+        title = rf"(?:{role})(?: engineer(?:ing)?)?(?: roles?| positions?| jobs?)?"
+        if re.fullmatch(rf"{intent} (?:(?:a|an|the|our) )?{title}", query):
             return ids
     return ()
 
