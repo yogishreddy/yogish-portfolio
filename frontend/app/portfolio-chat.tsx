@@ -17,8 +17,8 @@ type Event =
 const questions = [
   "What does Yogish do at Accenture?",
   "What has Yogish built with AI?",
-  "What makes Yogish a fit for SRE roles?",
-  "What experience is relevant to MLOps?",
+  "What makes Yogish a fit for platform engineering?",
+  "What certifications does Yogish have?",
 ];
 
 const endpoint =

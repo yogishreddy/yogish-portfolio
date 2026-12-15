@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Yogish Reddy Dwarampudi | DevOps & AI Engineer",
   description:
-    "CloudBees CI and Jenkins platform experience at Accenture, Python automation, and AI projects. Explore Yogishâ€™s work or ask his portfolio assistant.",
+    "Yogish Reddy Dwarampudi supports Jenkins and AWS build infrastructure at Accenture. Explore his Python automation work and independent AI projects.",
 };
 
 export default function RootLayout({

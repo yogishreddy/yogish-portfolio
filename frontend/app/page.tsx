@@ -1,4 +1,3 @@
-import RoleGuide from "./role-guide";
 import { certifications, email, github } from "../data/profile";
 import { domains } from "../data/experience";
 import { projects } from "../data/projects";
@@ -8,11 +7,11 @@ import PortfolioChat from "./portfolio-chat";
 
 const resume = "/Yogish-Reddy-Dwarampudi.pdf";
 const nav = [
-  "Roles",
   "Experience",
   "Projects",
   "Skills",
   "Education",
+  "Labs",
   "Contact",
 ];
 const metrics = [
@@ -72,8 +71,9 @@ export default function Home() {
             </h1>
             <p className="role">DevOps &amp; AI Engineer</p>
             <p className="tag">
-              Building reliable cloud infrastructure, scalable CI/CD platforms,
-              and intelligent AI-powered applications.
+              I support Jenkins builds on AWS and automate CI/CD operations with
+              Python. Outside work, I build AI applications for search, voice
+              and video.
             </p>
             <p className="employer">
               Associate Software Engineer at <strong>Accenture</strong> · 2+
@@ -99,7 +99,7 @@ export default function Home() {
               </a>
             </div>
             <div className="social">
-              <a href="#roles">Explore roles ↓</a>
+              <a href="#experience">View experience ↓</a>
               <a href={github}>GitHub ↗</a>
               <a href="#contact">Contact Me ↗</a>
             </div>
@@ -115,7 +115,8 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <RoleGuide />
+        {/* Keep previously shared #roles links pointing to the work history. */}
+        <div id="roles" aria-hidden="true" />
         <section id="experience">
           <Heading index={1}>Enterprise experience</Heading>
           <article>
@@ -176,7 +177,8 @@ export default function Home() {
             </p>
             <p>
               <strong>
-                GraphicCore AI — Anime and Graphic Content Discovery App · Concept
+                GraphicCore AI — Anime and Graphic Content Discovery App ·
+                Concept
               </strong>
               <br />
               Proposed stack includes React, Python, PostgreSQL, pgvector,
@@ -246,8 +248,9 @@ export default function Home() {
         <section id="contact">
           <Heading index={6}>Contact me</Heading>
           <p>
-            I’m interested in platform, DevOps, cloud, SRE, forward deployed
-            engineering, applied AI, AI infrastructure and MLOps roles.
+            I’m interested in DevOps and platform engineering roles, especially
+            on teams building tools for developers or infrastructure for AI
+            applications.
           </p>
           <div className="actions">
             <a href={"mailto:" + email}>{email}</a>
