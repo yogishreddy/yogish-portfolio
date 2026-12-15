@@ -166,21 +166,28 @@ export default function Home() {
           <details>
             <summary>Experimental &amp; earlier projects</summary>
             <p>
-              <a href={github + "/santha-grocery-assistant"}>Santha ↗</a> is a
-              Telugu voice-first grocery assistant built with Python and Docker
-              Compose. It was a Round 2 submission for the Build for Bharat
-              &amp; GeeksforGeeks × OpenAI Build with Codex Challenge.
+              <a href={github + "/santha-grocery-assistant"}>
+                Santha — Telugu Voice Assistant for Grocery Shopping ↗
+              </a>
+              <br />
+              Built with Python and Docker Compose as a Round 2 submission for
+              the Build for Bharat &amp; GeeksforGeeks × OpenAI Build with Codex
+              Challenge.
             </p>
             <p>
-              <strong>GraphicCore AI · Concept</strong> — An anime and
-              graphic-content discovery app planned with React, Python,
-              PostgreSQL, pgvector, AniList API and AWS.
+              <strong>
+                GraphicCore AI — Anime and Graphic Content Discovery App · Concept
+              </strong>
+              <br />
+              Proposed stack includes React, Python, PostgreSQL, pgvector,
+              AniList API and AWS.
             </p>
             <p>
               Earlier work includes an Enterprise Task Management System (.NET
               Core Web API, SQL Server/MySQL, JWT, React, EC2), an AWS
-              Serverless Data Pipeline (S3, Lambda, Glue, Athena), a Grey Wolf
-              final-year project and a college website.
+              Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year
+              project on wireless sensor network routing using Grey Wolf
+              Optimization and a college student portal.
             </p>
           </details>
         </section>

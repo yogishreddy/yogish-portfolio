@@ -9,7 +9,7 @@ const projects = base
   .trim()
   .split(/\n(?=<h3>)/);
 projects.push(
-  "<h3>Santha · Challenge submission</h3>Built a Telugu voice-first grocery assistant with Python and Docker Compose for Round 2 of the Build for Bharat &amp; GeeksforGeeks × OpenAI Build with Codex Challenge.",
+  "<h3>Santha — Telugu Voice Assistant for Grocery Shopping · Challenge submission</h3>Built a Telugu voice-first grocery assistant with Python and Docker Compose for Round 2 of the Build for Bharat &amp; GeeksforGeeks × OpenAI Build with Codex Challenge.",
 );
 (async () => {
   const b = await chromium.launch({ channel: "chrome" });

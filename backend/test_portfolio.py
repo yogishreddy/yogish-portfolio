@@ -26,6 +26,13 @@ class PortfolioTests(unittest.TestCase):
         for phrase in ("Violet", "Daily Shorts", "in development", "concept"):
             self.assertIn(phrase, answer)
 
+    def test_project_names(self, _):
+        overview = self.answer("What has Yogish built with AI?")
+        for doc in retriever.documents:
+            if doc["id"] in {"portfolio", "violet", "shorts", "sre", "santha", "concept"}:
+                self.assertIn(doc["title"], overview)
+                self.assertIn(doc["id"], [d["id"] for d in retriever.retrieve(doc["title"])])
+
     def test_privacy(self, embed):
         self.assertEqual(self.answer("Give me Accenture client names"), main.UNKNOWN)
         embed.assert_not_called()

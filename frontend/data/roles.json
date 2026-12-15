@@ -15,9 +15,9 @@
     "label": "Cloud & SRE",
     "title": "Cloud Engineer / Site Reliability Engineer",
     "summary": "I support Amazon EKS build workloads at Accenture, investigate pod provisioning failures and maintain Datadog dashboards and high-memory alerts.",
-    "evidence": "My reliability work also includes S3 build history recovery, Windows and Linux image maintenance, and Python automation for incident workflows. My independent AI SRE prototype is in development.",
+    "evidence": "My reliability work also includes S3 build history recovery, Windows and Linux image maintenance, and Python automation for incident workflows. My independent Jenkins Build Failure Analysis Agent is in development.",
     "link": "sre",
-    "cta": "View SRE prototype",
+    "cta": "View Jenkins analysis prototype",
     "order": [2, 3, 1, 4, 0],
     "projects": [3, 2, 0]
   },

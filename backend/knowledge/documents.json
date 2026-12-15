@@ -81,48 +81,48 @@
     "category": "project",
     "title": "Independent project overview",
     "keywords": "projects|built with ai|build with ai|portfolio of work|what has yogish built",
-    "content": "Yogish completed the live AI-Powered Portfolio Assistant, Violet Companion (a voice assistant with a 3D avatar) and Daily Shorts Automation (a video pipeline). His AI SRE Jenkins log analysis prototype is in development. GraphicCore AI is a concept."
+    "content": "Yogish completed three independent AI projects.\n• Portfolio Q&A Assistant with Source Citations (live)\n• Violet — Desktop Voice Assistant with a 3D Avatar\n• Daily Shorts — Automated Video Production Pipeline\n\nJenkins Build Failure Analysis Agent is in development. Santha — Telugu Voice Assistant for Grocery Shopping was a challenge submission. GraphicCore AI — Anime and Graphic Content Discovery App is a concept."
   },
   {
     "id": "portfolio",
     "category": "project",
-    "title": "AI-Powered Portfolio Assistant",
-    "keywords": "portfolio assistant|portfolio agent|rag|embeddings|chatbot|pgvector|citations|this assistant|how do you work",
+    "title": "Portfolio Q&A Assistant with Source Citations",
+    "keywords": "portfolio assistant|portfolio agent|rag|embeddings|chatbot|pgvector|citations|this assistant|how do you work|ai-powered portfolio assistant|portfolio q&a assistant with source citations|portfolio q&a|source citations",
     "content": "Completed and live independent project. Next.js sends questions to FastAPI on Render. Query rewriting, Gemini embeddings, cosine similarity and relevance thresholds retrieve evidence from 22 professional documents. The assistant streams answers with inline citations. It supports PostgreSQL with pgvector and a local index. Demo https://yogishreddyportfolio.onrender.com/ and source https://github.com/yogishreddy/yogish-portfolio."
   },
   {
     "id": "violet",
     "category": "project",
-    "title": "Violet Companion",
-    "keywords": "violet|avatar|whisper|kokoro|tauri|rust|voice pipeline|multimodal",
+    "title": "Violet — Desktop Voice Assistant with a 3D Avatar",
+    "keywords": "violet|avatar|whisper|kokoro|tauri|rust|voice pipeline|multimodal|violet companion|violet — desktop voice assistant with a 3d avatar",
     "content": "Completed independent desktop assistant. A Rust/Tauri backend exposes IPC commands to React and TypeScript. Three-VRM renders an interactive 3D avatar. For real-time conversation, Groq Whisper transcribes speech, Gemini generates the reply and local Kokoro-82M synthesizes it."
   },
   {
     "id": "shorts",
     "category": "project",
-    "title": "Daily Shorts Automation",
-    "keywords": "shorts|ffmpeg|video|wan|captions|edge-tts|21 tests",
+    "title": "Daily Shorts — Automated Video Production Pipeline",
+    "keywords": "shorts|ffmpeg|video|wan|captions|edge-tts|21 tests|daily shorts automation|daily shorts — automated video production pipeline",
     "content": "Completed independent Python and GitHub Actions pipeline. It discovers trends, scripts with Gemini, synthesizes narration with Edge-TTS, generates clips with Wan 2.1 and assembles captioned video with FFmpeg. Quality checks detect black and frozen frames. The project has 21 passing tests. Automated publishing is not documented."
   },
   {
     "id": "sre",
     "category": "project",
-    "title": "AI SRE / Jenkins Log Analysis Agent",
-    "keywords": "ai sre|log analysis|langgraph|prototype|remediation agent|jenkins agent|in development",
+    "title": "Jenkins Build Failure Analysis Agent",
+    "keywords": "ai sre|log analysis|langgraph|prototype|remediation agent|jenkins agent|in development|ai sre / jenkins log analysis agent|jenkins build failure analysis agent|build failure analysis|jenkins build failure|failed builds",
     "content": "In development as an independent prototype. The proposed Python, FastAPI and LangGraph workflow would classify failed Jenkins logs, ground Gemini root-cause hypotheses in log evidence and route remediation for human approval. The design includes Docker, Jenkins and SonarQube. The agent is not documented as complete or deployed."
   },
   {
     "id": "santha",
     "category": "experimental",
-    "title": "Santha",
-    "keywords": "santha|grocery|telugu|challenge",
+    "title": "Santha — Telugu Voice Assistant for Grocery Shopping",
+    "keywords": "santha|grocery|telugu|challenge|santha|santha — telugu voice assistant for grocery shopping",
     "content": "Santha is a Telugu voice-first grocery assistant built with Python and Docker Compose. It was a Round 2 submission for the Build for Bharat & GeeksforGeeks × OpenAI Build with Codex Challenge. https://github.com/yogishreddy/santha-grocery-assistant"
   },
   {
     "id": "concept",
     "category": "experimental",
-    "title": "GraphicCore AI",
-    "keywords": "graphiccore|graphic core|anime|anilist",
+    "title": "GraphicCore AI — Anime and Graphic Content Discovery App",
+    "keywords": "graphiccore|graphic core|anime|anilist|graphiccore ai|graphiccore ai — anime and graphic content discovery app",
     "content": "GraphicCore AI is a planned concept for anime and graphic-content discovery. Proposed tools include React, Python, PostgreSQL, pgvector, AniList API and AWS."
   },
   {
@@ -130,7 +130,7 @@
     "category": "academic",
     "title": "Earlier projects",
     "keywords": "academic|college|grey wolf|serverless|task management|.net|final year",
-    "content": "Earlier projects include an Enterprise Task Management System (.NET Core Web API, SQL Server/MySQL, JWT, React, AWS EC2), an AWS Serverless Data Pipeline (S3, Lambda, Glue, Athena), a Grey Wolf final-year project and a college website."
+    "content": "Earlier projects include an Enterprise Task Management System (.NET Core Web API, SQL Server/MySQL, JWT, React, AWS EC2), an AWS Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year project on wireless sensor network routing using Grey Wolf Optimization and a college student portal."
   },
   {
     "id": "education",

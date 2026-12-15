@@ -3,10 +3,10 @@ import { github } from "./profile";
 export const projects = [
   {
     id: "portfolio",
-    title: "AI-Powered Portfolio Assistant",
+    title: "Portfolio Q&A Assistant with Source Citations",
     status: "Completed · Live",
     summary:
-      "Answers recruiter questions with citations from 22 professional documents.",
+      "Recruiters can ask follow-up questions and check answers against 22 professional documents.",
     design:
       "To keep answers grounded across follow-ups, FastAPI rewrites the query, ranks Gemini embeddings by cosine similarity and filters weak matches. The assistant selects evidence and streams cited passages to Next.js.",
     stack:
@@ -16,10 +16,10 @@ export const projects = [
   },
   {
     id: "violet",
-    title: "Violet Companion",
+    title: "Violet — Desktop Voice Assistant with a 3D Avatar",
     status: "Completed",
     summary:
-      "A cross-platform desktop voice assistant with an interactive 3D avatar.",
+      "Speak to an animated avatar and hear its replies in real time on your desktop.",
     design:
       "Rust exposes system commands to React through Tauri IPC. Three-VRM renders the avatar while Groq Whisper transcribes speech. Gemini generates replies and local Kokoro-82M handles speech synthesis to keep conversations responsive.",
     stack:
@@ -27,7 +27,7 @@ export const projects = [
   },
   {
     id: "shorts",
-    title: "Daily Shorts Automation",
+    title: "Daily Shorts — Automated Video Production Pipeline",
     status: "Completed",
     summary: "Turns trending topics into narrated, captioned short videos.",
     design:
@@ -36,10 +36,10 @@ export const projects = [
   },
   {
     id: "sre",
-    title: "AI SRE / Jenkins Log Analysis Agent",
+    title: "Jenkins Build Failure Analysis Agent",
     status: "In development",
     summary:
-      "An independent prototype for investigating failed builds with human oversight.",
+      "A prototype designed to trace failures to specific lines in Jenkins logs.",
     design:
       "The proposed workflow would classify failures, cite log lines supporting each root-cause hypothesis and route suggested remediation to a human for approval.",
     stack:
