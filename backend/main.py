@@ -170,7 +170,7 @@ def events(request):
         yield json.dumps({"type": "token", "content": UNKNOWN}) + "\n"
     for i, doc in enumerate(selected, 1):
         text = ("\n\n" if i > 1 else "") + f"{doc['title']} [{i}]\n{doc['content']}"
-        for piece in re.findall(r"\S+\s*", text):
+        for piece in re.findall(r"\s+|\S+\s*", text):
             yield json.dumps({"type": "token", "content": piece}) + "\n"
     yield json.dumps({"type": "done"}) + "\n"
 

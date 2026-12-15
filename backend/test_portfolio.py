@@ -59,5 +59,6 @@ class PortfolioTests(unittest.TestCase):
                 answer = self.answer(f"What experience is relevant to {role}?")
                 self.assertIn(phrase.lower(), answer.lower())
                 self.assertIn("[3]", answer)
+                self.assertEqual(answer.count("\n\n"), 2)
         self.assertIn("Datadog", self.answer("What makes Yogish a fit for SRE roles?"))
         self.assertFalse(retriever.role_evidence("Did he run MLOps in production?"))
