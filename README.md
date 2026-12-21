@@ -1,5 +1,7 @@
 # Yogish Reddy Dwarampudi — portfolio
 
+**Live Demo:** https://yogishreddyportfolio.onrender.com/
+
 The Next.js frontend and FastAPI service deploy separately. The verified professional profile in backend/knowledge/documents.json supersedes older profile notes in AGENTS.md. Update the page data and downloadable résumé when facts change.
 
 ## Frontend
