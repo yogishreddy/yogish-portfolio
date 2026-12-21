@@ -3,9 +3,10 @@ import { github } from "./profile";
 export const projects = [
   {
     "id": "recoverai",
+    "proof": "4 interactive payment scenarios",
     "title": "RecoverAI · Payment recovery agent",
     "status": "Razorpay test mode",
-    "summary": "What if a payment clears while an AI agent is deciding whether to send a retry link?",
+    "summary": "A LangGraph agent checks whether a payment cleared while it was deciding to retry. If the bank status is unclear, it waits.",
     "design": "I built a LangGraph workflow that verifies signed webhooks, filters duplicates and checks payment status again under a database lock. When a debit is uncertain, the agent must wait.",
     "stack": "Python · FastAPI · LangGraph · Gemini · PostgreSQL",
     "repo": "https://github.com/yogishreddy/recoverai",
@@ -13,9 +14,10 @@ export const projects = [
   },
   {
     "id": "portfolio",
+    "proof": "20-prompt recruiter regression suite",
     "title": "AI Portfolio Agent · Cited answers",
     "status": "Live on this page",
-    "summary": "Ask about my work and check the sources behind each answer.",
+    "summary": "Ask a follow-up about my work. The assistant retrieves supporting passages and shows numbered citations for each answer.",
     "design": "I combined keyword search with 768-dimensional Gemini embeddings. The model selects source IDs and FastAPI streams verified passages. A 20-prompt regression suite checks recruiter questions and follow-ups.",
     "stack": "Next.js · FastAPI · Gemini · pgvector",
     "repo": "https://github.com/yogishreddy/yogish-portfolio",
@@ -23,6 +25,7 @@ export const projects = [
   },
   {
     "id": "redline",
+    "proof": "141 automated tests · 14 test calls",
     "title": "RedLine · Blood and platelet coordination",
     "status": "Voice prototype · 8 demo scenarios",
     "summary": "When a donor cancels, RedLine releases the booking and contacts a backup. The Bengaluru prototype handles single-donor and random-donor platelets.",

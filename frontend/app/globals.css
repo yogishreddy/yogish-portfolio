@@ -488,11 +488,11 @@ input {
   flex-direction: column;
   align-items: flex-start;
 }
-#projects article:nth-child(-n+3) {
+#projects .showcase article {
   border-top: 3px solid var(--accent);
 }
-#projects article .actions {
-  margin-top: auto;
+#projects .showcase .actions {
+  margin-top: 0;
   padding-top: 18px;
 }
 #projects article p + p,
@@ -508,4 +508,65 @@ input {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
+}
+
+.showcase article {
+  min-width: 0;
+  background: linear-gradient(155deg, #11282a, var(--panel) 48%);
+}
+#projects .showcase h3 {
+  font-size: 27px;
+  margin: 14px 0 0;
+}
+.showcase strong {
+  color: #bee3dc;
+  font-weight: 500;
+}
+.showcase article > div:first-child {
+  flex: 1;
+  padding-bottom: 24px;
+}
+.proof {
+  border-top: 1px solid #2b4548;
+  width: 100%;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.actions a.demo-link:not(.button) {
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.actions a.demo-link:hover { background: white; }
+#projects h3.more-title { margin-top: 44px; }
+#projects .other-work article {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--edge);
+  padding: 24px 0;
+  gap: 14px;
+}
+#projects .other-work h3 { margin: 4px 0; }
+.other-work details { margin-top: 8px; }
+.other-work .actions { margin: 0; }
+#hackathons {
+  background: var(--panel);
+  padding: 20px 26px 28px;
+}
+#hackathons strong { color: #f2f6fa; }
+#hackathons p:has(strong) { margin-top: 22px; }
+@media (min-width: 900px) {
+  #projects .other-work article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 36px;
+  }
+  .other-work .actions { justify-self: end; }
+}
+@media (min-width: 821px) and (max-width: 1079px) {
+  #projects .showcase article:first-child { grid-column: 1 / -1; }
 }

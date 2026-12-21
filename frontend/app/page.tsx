@@ -8,10 +8,10 @@ import PortfolioChat from "./portfolio-chat";
 const resume = "/Yogish-Reddy-Dwarampudi.pdf";
 const nav = [
   "Projects",
+  "Hackathons",
   "Experience",
   "Skills",
   "Education",
-  "Hackathons",
   "Contact",
 ];
 const metrics = [
@@ -69,7 +69,7 @@ export default function Home() {
               <br />
               Dwarampudi
             </h1>
-            <p className="role">Applied AI &amp; Cloud Engineering</p>
+            <p className="role">AI Engineer · Applied AI &amp; Cloud</p>
             <p className="tag">
               I build AI agents for payment recovery, search and voice coordination.
               At Accenture, I automate CI/CD operations with Python and support
@@ -81,7 +81,7 @@ export default function Home() {
             </p>
             <div className="actions">
               <a className="button primary" href="#projects">
-                View Projects <span>↓</span>
+                View Projects
               </a>
               <a className="button" href={resume} download>
                 <svg
@@ -99,9 +99,9 @@ export default function Home() {
               </a>
             </div>
             <div className="social">
-              <a href="#experience">View experience ↓</a>
-              <a href={github}>GitHub ↗</a>
-              <a href="#contact">Contact Me ↗</a>
+              <a href="#experience">Experience</a>
+              <a href={github}>GitHub</a>
+              <a href="https://linkedin.com/in/yogishreddy">LinkedIn</a>
             </div>
           </div>
           <Stack />
@@ -117,31 +117,24 @@ export default function Home() {
         </div>
         <section id="projects">
           <Heading index={1}>Featured projects</Heading>
-          <p>Explore the live demos or review the code on GitHub.</p>
-          <div className="grid">
-            {projects.map((p) => (
-              <article key={p.title} id={p.id}>
-                <small className={p.status.startsWith("In") ? "amber" : ""}>
-                  ● {p.status}
-                </small>
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                <p>{p.design}</p>
-                <div className="tech">{p.stack}</div>
-                <div className="actions">
-                  {p.demo && <a href={p.demo}>{p.demo === "#assistant" ? "Ask the agent ↗" : "Live demo ↗"}</a>}
-                  {p.repo && <a href={p.repo}>GitHub ↗</a>}
-                </div>
-              </article>
+          <div className="grid showcase">
+            {projects.slice(0, 3).map((project) => (
+              <Project key={project.id} project={project} featured />
+            ))}
+          </div>
+          <h3 className="more-title">More engineering work</h3>
+          <div className="other-work">
+            {projects.slice(3).map((project) => (
+              <Project key={project.id} project={project} />
             ))}
           </div>
           <aside id="hackathons">
             <h3>Hackathons &amp; challenges</h3>
             <p><strong>Paytm Build for India AI · Bengaluru finalist · December 2026</strong></p>
             <p>Our team, Paisa Vasool, built <a href="#khata">Paytm Khata</a> for multilingual shops.
-              Try the <a href="https://paytm-khata.onrender.com/user">customer directory ↗</a>.</p>
+              Try the <a href="https://paytm-khata.onrender.com/user">customer directory</a>.</p>
             <p><strong>Build for Bharat · GeeksforGeeks × OpenAI · Round 2</strong></p>
-            <p><a href={github + "/santha-grocery-assistant"}>Santha ↗</a> compares grocery baskets from Telugu voice requests.</p>
+            <p><a href={github + "/santha-grocery-assistant"}>Santha</a> compares grocery baskets from Telugu voice requests.</p>
           </aside>
           <details>
             <summary>Experimental &amp; earlier projects</summary>
@@ -252,11 +245,38 @@ export default function Home() {
           <div className="actions">
             <a href={"mailto:" + email}>{email}</a>
             <a href="tel:+919391149229">+91 9391149229</a>
-            <a href={github}>GitHub ↗</a>
-            <a href="https://linkedin.com/in/yogishreddy">LinkedIn ↗</a>
+            <a href={github}>GitHub</a>
+            <a href="https://linkedin.com/in/yogishreddy">LinkedIn</a>
           </div>
         </section>
       </main>
     </>
+  );
+}
+
+type ProjectData = (typeof projects)[number];
+
+function Project({ project, featured = false }: { project: ProjectData; featured?: boolean }) {
+  const { id, title, summary, design, status, stack, demo, repo } = project;
+  const [name, subject] = title.split(" · ");
+  return (
+    <article id={id}>
+      <div>
+        <small className={status.startsWith("In") ? "amber" : ""}>{status}</small>
+        <h3>{name}</h3>
+        {subject && <strong>{subject}</strong>}
+        <p>{summary}</p>
+        <details>
+          <summary>How it works</summary>
+          <p>{design}</p>
+          <div className="tech">{stack}</div>
+        </details>
+      </div>
+      {featured && "proof" in project && <div className="proof">{project.proof}</div>}
+      <div className="actions">
+        {demo && <a className="demo-link" href={demo}>{demo === "#assistant" ? "Ask the agent" : "Live demo"}</a>}
+        {repo && <a href={repo}>GitHub</a>}
+      </div>
+    </article>
   );
 }
