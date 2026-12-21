@@ -166,7 +166,7 @@ ROLE_INTROS = {
     "ci": "Yogish is a good fit for DevOps and platform roles focused on enterprise CI/CD and automation.",
     "eks": "His experience is relevant to cloud roles focused on AWS build infrastructure and operational tooling.",
     "ops": "His monitoring and troubleshooting work is relevant to SRE roles, particularly for CI/CD platforms.",
-    "portfolio": "Yes, Yogish is a good fit for Applied AI Engineer roles focused on building applications with existing models. His AI work comes from independent projects.",
+    "recoverai": "Yes, Yogish is a good fit for Applied AI Engineer roles focused on building applications with existing models. His AI work comes from independent projects.",
     "automation": "His operational tooling and independent applications show skills relevant to forward deployed engineering. A client-facing deployment role is not documented.",
 }
 

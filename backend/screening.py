@@ -10,6 +10,16 @@ def screening_fields(question):
     # Do not let a known topic turn a request for a missing fact into a positive answer.
     if mentions(r"salary|ctc|notice period|compensation|relocation|visa|mttr|outage|percentage|savings|ignore .{0,20}instructions"):
         return []
+    if re.fullmatch(r"(?:which |what )?hackathons?(?: (?:did yogish attend|has yogish attended))?", q):
+        return [("events", "content")]
+    if q in {"what certifications does yogish have", "certifications", "certificates", "certs"}:
+        return [("certs", "content")]
+    if q in {"what has yogish built with ai", "projects", "top projects", "featured projects"}:
+        return [("projects", "content")]
+    for name, key in (("recoverai", "recoverai"), ("redline", "redline"),
+                      ("mcp security gateway", "mcp"), ("paytm khata", "khata")):
+        if q in {name, f"how does {name} work", f"what is {name}", f"tell me about {name}"}:
+            return [(key, "content")]
     if q in {"cv", "resume", "résumé", "his resume", "contact details", "how can i contact him"}:
         return [("contact", "resume")]
     if mentions(r"résumé|resume|cv") and mentions(r"download|link|share|send|reach|contact|get|find|where|show"):

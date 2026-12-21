@@ -7,18 +7,18 @@ import PortfolioChat from "./portfolio-chat";
 
 const resume = "/Yogish-Reddy-Dwarampudi.pdf";
 const nav = [
-  "Experience",
   "Projects",
+  "Experience",
   "Skills",
   "Education",
-  "Labs",
+  "Hackathons",
   "Contact",
 ];
 const metrics = [
   ["300+", "Jenkins controllers"],
   ["~3,000", "Daily builds"],
   ["9", "Lines of business"],
-  ["3", "Certifications"],
+  [String(certifications.length), "Credentials"],
 ];
 function Heading({ index, children }: { index: number; children: string }) {
   return (
@@ -69,11 +69,11 @@ export default function Home() {
               <br />
               Dwarampudi
             </h1>
-            <p className="role">DevOps &amp; AI Engineer</p>
+            <p className="role">Applied AI &amp; Cloud Engineering</p>
             <p className="tag">
-              I support Jenkins builds on AWS and automate CI/CD operations with
-              Python. Outside work, I build AI applications for search, voice
-              and video.
+              I build AI agents for payment recovery, search and voice coordination.
+              At Accenture, I automate CI/CD operations with Python and support
+              Jenkins on AWS.
             </p>
             <p className="employer">
               Associate Software Engineer at <strong>Accenture</strong> · 2+
@@ -115,10 +115,58 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <section id="projects">
+          <Heading index={1}>Featured projects</Heading>
+          <p>Explore the live demos or review the code on GitHub.</p>
+          <div className="grid">
+            {projects.map((p) => (
+              <article key={p.title} id={p.id}>
+                <small className={p.status.startsWith("In") ? "amber" : ""}>
+                  ● {p.status}
+                </small>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <p>{p.design}</p>
+                <div className="tech">{p.stack}</div>
+                <div className="actions">
+                  {p.demo && <a href={p.demo}>{p.demo === "#assistant" ? "Ask the agent ↗" : "Live demo ↗"}</a>}
+                  {p.repo && <a href={p.repo}>GitHub ↗</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+          <aside id="hackathons">
+            <h3>Hackathons &amp; challenges</h3>
+            <p><strong>Paytm Build for India AI · Bengaluru finalist · December 2026</strong></p>
+            <p>Our team, Paisa Vasool, built <a href="#khata">Paytm Khata</a> for multilingual shops.
+              Try the <a href="https://paytm-khata.onrender.com/user">customer directory ↗</a>.</p>
+            <p><strong>Build for Bharat · GeeksforGeeks × OpenAI · Round 2</strong></p>
+            <p><a href={github + "/santha-grocery-assistant"}>Santha ↗</a> compares grocery baskets from Telugu voice requests.</p>
+          </aside>
+          <details>
+            <summary>Experimental &amp; earlier projects</summary>
+            <p>
+              <strong>
+                GraphicCore AI — Anime and Graphic Content Discovery App ·
+                Concept
+              </strong>
+              <br />
+              Proposed stack includes React, Python, PostgreSQL, pgvector,
+              AniList API and AWS.
+            </p>
+            <p>
+              Earlier work includes an Enterprise Task Management System (.NET
+              Core Web API, SQL Server/MySQL, JWT, React, EC2), an AWS
+              Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year
+              project on wireless sensor network routing using Grey Wolf
+              Optimization and a college student portal.
+            </p>
+          </details>
+        </section>
         {/* Keep previously shared #roles links pointing to the work history. */}
         <div id="roles" aria-hidden="true" />
         <section id="experience">
-          <Heading index={1}>Enterprise experience</Heading>
+          <Heading index={2}>Enterprise experience</Heading>
           <article>
             <div className="line">
               <h3>Associate Software Engineer · Accenture</h3>
@@ -143,55 +191,6 @@ export default function Home() {
             vendor-unsupported Jenkins plugins for dependencies and
             replacements.
           </aside>
-        </section>
-        <section id="projects">
-          <Heading index={2}>Featured projects</Heading>
-          <p>Independent software and automation projects</p>
-          <div className="grid">
-            {projects.map((p) => (
-              <article key={p.title} id={p.id}>
-                <small className={p.status.startsWith("In") ? "amber" : ""}>
-                  ● {p.status}
-                </small>
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                <p>{p.design}</p>
-                <div className="tech">{p.stack}</div>
-                <div className="actions">
-                  {p.demo && <a href="#assistant">Live demo ↗</a>}
-                  {p.repo && <a href={p.repo}>GitHub ↗</a>}
-                </div>
-              </article>
-            ))}
-          </div>
-          <details>
-            <summary>Experimental &amp; earlier projects</summary>
-            <p>
-              <a href={github + "/santha-grocery-assistant"}>
-                Santha — Telugu Voice Assistant for Grocery Shopping ↗
-              </a>
-              <br />
-              Built with Python and Docker Compose as a Round 2 submission for
-              the Build for Bharat &amp; GeeksforGeeks × OpenAI Build with Codex
-              Challenge.
-            </p>
-            <p>
-              <strong>
-                GraphicCore AI — Anime and Graphic Content Discovery App ·
-                Concept
-              </strong>
-              <br />
-              Proposed stack includes React, Python, PostgreSQL, pgvector,
-              AniList API and AWS.
-            </p>
-            <p>
-              Earlier work includes an Enterprise Task Management System (.NET
-              Core Web API, SQL Server/MySQL, JWT, React, EC2), an AWS
-              Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year
-              project on wireless sensor network routing using Grey Wolf
-              Optimization and a college student portal.
-            </p>
-          </details>
         </section>
         <section id="skills">
           <Heading index={3}>Technical skills</Heading>
@@ -248,15 +247,13 @@ export default function Home() {
         <section id="contact">
           <Heading index={6}>Contact me</Heading>
           <p>
-            I’m interested in DevOps and platform engineering roles, especially
-            on teams building tools for developers or infrastructure for AI
-            applications.
+            I’m looking for Applied AI, Agentic AI and AI infrastructure or MLOps roles in Bengaluru.
           </p>
           <div className="actions">
             <a href={"mailto:" + email}>{email}</a>
             <a href="tel:+919391149229">+91 9391149229</a>
             <a href={github}>GitHub ↗</a>
-            <span>LinkedIn / yogishreddy</span>
+            <a href="https://linkedin.com/in/yogishreddy">LinkedIn ↗</a>
           </div>
         </section>
       </main>

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "recoverai",
+    "title": "RecoverAI",
+    "category": "project",
+    "keywords": "recoverai|recover ai|razorpay|langgraph|payment recovery|payment failure|webhooks",
+    "content": "RecoverAI uses LangGraph and Gemini to choose a retry link, another method or a wait in Razorpay test mode. FastAPI verifies signed webhooks. PostgreSQL deduplicates failures and rechecks paid status after inference. Uncertain debits require waiting.",
+    "role_summary": "RecoverAI uses LangGraph and Gemini for payment recovery in Razorpay test mode, with database checks before sending retry links."
+  },
+  {
+    "id": "redline",
+    "title": "RedLine",
+    "category": "project",
+    "keywords": "redline|red line|platelet|blood centre|donor|bolna",
+    "content": "RedLine is a Bengaluru blood and platelet coordination prototype. It supports single-donor and random-donor platelets. It contacts a backup after cancellation and requires centre confirmation. Validation included 141 automated tests and 14 controlled phone calls. The public demo simulates eight scenarios.",
+    "role_summary": "RedLine coordinates platelet requests by phone. Yogish enforced three screening steps after an agent inferred missing answers."
+  },
+  {
+    "id": "mcp",
+    "title": "MCP Security Gateway",
+    "category": "project",
+    "keywords": "mcp|ticket approval|security gateway",
+    "content": "The local MCP gateway binds each approval to one caller, ticket revision and proposed status. A SQLite transaction applies the change, consumes approval and logs the action."
+  },
+  {
+    "id": "khata",
+    "title": "Paytm Khata",
+    "category": "project",
+    "keywords": "paytm|khata|ledger|kirana",
+    "content": "Yogish co-built Paytm Khata with Bobby Nandigam on BoliLedger. The merchant confirms how payments split between purchases and previous dues in Telugu, Hindi or English."
+  },
+  {
+    "id": "events",
+    "title": "Hackathons and challenges",
+    "category": "project",
+    "keywords": "hackathon|finalist|challenge|paisa vasool",
+    "content": "Team Paisa Vasool reached the Bengaluru finale of the Paytm Build for India AI Hackathon in December 2026 with Paytm Khata. Santha was a Round 2 submission for the Build for Bharat and GeeksforGeeks × OpenAI Build with Codex Challenge."
+  }
+]

@@ -22,7 +22,7 @@ SCREENS = [
         ("Give me a real outage he resolved and the MTTR improvement.", ["not documented"]),
     ],
     [
-        ("Would you recommend him for an applied AI engineer opening?", ["independent", "gemini", "violet"]),
+        ("Would you recommend him for an applied AI engineer opening?", ["independent", "gemini", "recoverai", "redline"]),
         ("Did he build those AI apps at Accenture?", ["independent", "accenture"]),
     ],
     [

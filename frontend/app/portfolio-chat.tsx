@@ -16,6 +16,9 @@ type Event =
 
 const questions = [
   "Give me a 30-second pitch on Yogish.",
+  "How does RecoverAI work?",
+  "Which hackathons did Yogish attend?",
+  "What certifications does Yogish have?",
   "What does Yogish do at Accenture?",
   "What has Yogish built with AI?",
   "What makes Yogish a fit for platform engineering?",

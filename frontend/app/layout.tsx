@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Yogish Reddy Dwarampudi | DevOps & AI Engineer",
+  title: "Yogish Reddy Dwarampudi | Applied AI & Cloud Engineering",
   description:
-    "Yogish Reddy Dwarampudi supports Jenkins and AWS build infrastructure at Accenture. Explore his Python automation work and independent AI projects.",
+    "Yogish Reddy Dwarampudi supports Jenkins and AWS build infrastructure at Accenture. Explore RecoverAI, his cited portfolio assistant and RedLine.",
 };
 
 export default function RootLayout({

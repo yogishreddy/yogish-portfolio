@@ -6,7 +6,7 @@
     "keywords": "who is yogish|about yogish|introduce|background|summary|years of experience|current role|tell me about yourself",
     "content": "Yogish Reddy Dwarampudi is a DevOps & AI Engineer in Bengaluru, Karnataka, India. He joined Accenture on September 30, 2024 as an Associate Software Engineer (2+ years). He started in AWS Data Engineering and moved into CloudBees CI and Jenkins platform engineering. He builds AI applications independently.",
     "excerpts": {
-      "pitch": "Yogish Reddy Dwarampudi is an Associate Software Engineer with 2+ years at Accenture, focused on CloudBees CI and Jenkins platform engineering.",
+      "pitch": "Yogish Reddy Dwarampudi is an Associate Software Engineer with 2+ years at Accenture, focused on CloudBees CI and Jenkins platform engineering. His independent projects include RecoverAI, a cited search assistant and RedLine.",
       "tenure": "He joined Accenture on September 30, 2024 as an Associate Software Engineer. He moved from AWS Data Engineering to CloudBees CI and Jenkins platform engineering.",
       "seniority": "His documented experience is 2+ years at Accenture as an Associate Software Engineer. A senior engineering position or leadership of an on-call rotation is not documented.",
       "comparison": "DevOps and platform engineering have the strongest production evidence. Yogish supports Jenkins at Accenture and builds AI applications independently.",
@@ -29,7 +29,8 @@
     "category": "profile",
     "title": "Target roles",
     "keywords": "target|looking for|career|roles|job fit",
-    "content": "Yogish is targeting Platform Engineer, DevOps Engineer, Cloud Engineer, Site Reliability Engineer (SRE), Forward Deployed Engineer, Applied AI Engineer, AI Infrastructure Engineer and MLOps Engineer roles."
+    "content": "Yogish is targeting Platform Engineer, DevOps Engineer, Cloud Engineer, Site Reliability Engineer (SRE), Forward Deployed Engineer, Applied AI Engineer, AI Infrastructure Engineer and MLOps Engineer roles.",
+    "current_content": "Yogish is targeting AI Engineer, Applied AI, Agentic AI, AI Infrastructure and MLOps roles in Bengaluru."
   },
   {
     "id": "scale",
@@ -107,14 +108,16 @@
     "content": "Yogish’s independent projects use Python, FastAPI, REST APIs, Next.js, React, TypeScript, PostgreSQL, pgvector, Rust, Tauri, Three-VRM, Gemini API, RAG, prompt and citation grounding, Groq Whisper, Kokoro-82M, Wan 2.1, FFmpeg, Edge-TTS, GitHub Actions and Docker Compose. LangGraph is part of his SRE prototype design. These are independent AI projects outside Accenture.",
     "excerpts": {
       "ml": "Operating ML models in production is not documented. His independent AI work uses existing models and APIs for retrieval, speech and video."
-    }
+    },
+    "current_content": "Yogish’s independent projects use Python, FastAPI, REST APIs, Next.js, React, TypeScript, PostgreSQL, pgvector, Rust, Tauri, Three-VRM, Gemini API, RAG, prompt and citation grounding, Groq Whisper, Kokoro-82M, Wan 2.1, FFmpeg, Edge-TTS, GitHub Actions and Docker Compose. LangGraph powers RecoverAI and is planned for his SRE prototype. These are independent AI projects outside Accenture."
   },
   {
     "id": "projects",
     "category": "project",
     "title": "Independent project overview",
     "keywords": "projects|built with ai|build with ai|portfolio of work|what has yogish built",
-    "content": "Yogish completed three independent AI projects.\n• Portfolio Q&A Assistant with Source Citations (live)\n• Violet — Desktop Voice Assistant with a 3D Avatar\n• Daily Shorts — Automated Video Production Pipeline\n\nJenkins Build Failure Analysis Agent is in development. Santha — Telugu Voice Assistant for Grocery Shopping was a challenge submission. GraphicCore AI — Anime and Graphic Content Discovery App is a concept."
+    "content": "Yogish completed three independent AI projects.\n• Portfolio Q&A Assistant with Source Citations (live)\n• Violet — Desktop Voice Assistant with a 3D Avatar\n• Daily Shorts — Automated Video Production Pipeline\n\nJenkins Build Failure Analysis Agent is in development. Santha — Telugu Voice Assistant for Grocery Shopping was a challenge submission. GraphicCore AI — Anime and Graphic Content Discovery App is a concept.",
+    "current_content": "Yogish’s featured projects are RecoverAI (payment recovery), Portfolio Q&A Assistant with Source Citations (live) and RedLine (platelet coordination prototype).\n• MCP Security Gateway — human review for AI tools\n• Daily Shorts — Automated Video Production Pipeline\n• Paytm Khata — multilingual ledger co-built with Bobby Nandigam\n• Violet — Desktop Voice Assistant with a 3D Avatar\n\nJenkins Build Failure Analysis Agent is in development. Santha — Telugu Voice Assistant for Grocery Shopping was a challenge submission. GraphicCore AI — Anime and Graphic Content Discovery App is a concept."
   },
   {
     "id": "portfolio",
@@ -187,9 +190,10 @@
     "id": "certs",
     "category": "certification",
     "title": "Certifications",
-    "keywords": "certifications|certified|certificates|copilot|gcp|google cloud|certs",
+    "keywords": "certifications|certified|certificates|copilot|gcp|google cloud|certs|claude|gemini agent development|adk|vertex ai",
     "content": "Yogish holds Google Cloud Certified – Professional Machine Learning Engineer (May 2025), Google Cloud Certified – Professional Data Engineer (April 2025) and GitHub Copilot Certification.",
-    "role_summary": "He is Google Cloud Certified as a Professional Machine Learning Engineer and Professional Data Engineer."
+    "role_summary": "He is Google Cloud Certified as a Professional Machine Learning Engineer and Professional Data Engineer.",
+    "current_content": "Yogish holds Google Cloud Certified – Professional Machine Learning Engineer (May 2025), Google Cloud Certified – Professional Data Engineer (April 2025) and GitHub Copilot Certification. His latest credentials are Claude Certified Developer – Foundations (December 2026) and Google Cloud Partner Specialist – Gemini Agent Development Challenge Lab Fast Track (November 2026), covering ADK agents on Vertex AI Agent Engine and evaluation."
   },
   {
     "id": "labs",
@@ -198,7 +202,8 @@
     "keywords": "terraform|learning|roadmap|labs|dockerfile|networking|sonarqube|iac",
     "content": "Yogish completed Docker labs covering FROM, WORKDIR, COPY, CMD, image builds, tagging, detached containers, port mapping, logs and rebuilds. He containerized a Python HTTP server with /, /health and /about. His learning roadmap covers Kubernetes deployment strategies, Terraform, Docker networking and storage, SonarQube, Jenkins pipelines, AWS EC2/EKS/SSM, Linux administration and AI-powered SRE. Terraform is documented only as learning.",
     "excerpts": {
-      "iac": "Terraform is on his infrastructure-as-code learning roadmap. Production Terraform work is not documented."
-    }
+      "iac": "Terraform is part of his cloud toolset at Accenture and his learning roadmap. The scope of infrastructure he provisioned is not documented."
+    },
+    "current_content": "Yogish completed Docker labs covering FROM, WORKDIR, COPY, CMD, image builds, tagging, detached containers, port mapping, logs and rebuilds. He containerized a Python HTTP server with /, /health and /about. His learning roadmap covers Kubernetes deployment strategies, Terraform, Docker networking and storage, SonarQube, Jenkins pipelines, AWS EC2/EKS/SSM, Linux administration and AI-powered SRE. Terraform is also part of his cloud toolset at Accenture."
   }
 ]

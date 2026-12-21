@@ -21,6 +21,19 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("team figures", answer)
         self.assertIn("[1]", answer)
 
+    def test_current_highlights(self, _):
+        for question, term in [
+            ("How does RecoverAI work?", "LangGraph"),
+            ("What is RedLine?", "141 automated tests"),
+            ("Which hackathons did Yogish attend?", "Paisa Vasool"),
+            ("What certifications does Yogish have?", "Claude Certified"),
+            ("What experience is relevant to Agentic AI?", "RedLine"),
+            ("Paytm Khata", "Bobby Nandigam"),
+            ("MCP Security Gateway", "SQLite"),
+        ]:
+            with self.subTest(question=question):
+                self.assertIn(term, self.answer(question))
+
     def test_project_status(self, _):
         answer = self.answer("What has Yogish built with AI?")
         for phrase in ("Violet", "Daily Shorts", "in development", "concept"):
@@ -43,7 +56,8 @@ class PortfolioTests(unittest.TestCase):
             self.assertEqual(self.answer("What is his salary at Accenture?"), main.UNKNOWN)
 
     def test_index(self, _):
-        self.assertEqual(len(retriever.documents), 22)
+        self.assertEqual(len(retriever.indexed_documents), 22)
+        self.assertEqual(len({doc["id"] for doc in retriever.documents}), 27)
         self.assertTrue(all(len(row["embedding"]) == 768 for row in retriever.index))
 
     def test_keywords(self, _):
@@ -57,7 +71,7 @@ class PortfolioTests(unittest.TestCase):
             ("Platform Engineer", "Jenkins"),
             ("Cloud Engineer", "AWS resource"),
             ("SRE roles", "In development"),
-            ("Applied AI", "Kokoro"),
+            ("Applied AI", "RecoverAI"),
             ("AI infrastructure", "ephemeral"),
             ("MLOps", "certified"),
             ("Forward Deployed Engineer", "Santha"),
@@ -85,8 +99,8 @@ class PortfolioTests(unittest.TestCase):
                     self.assertIn("good fit for Applied AI", reply)
                     self.assertIn("independent projects", reply)
                     self.assertIn("Gemini", reply)
-                    self.assertIn("Violet", reply)
-                    self.assertIn("Daily Shorts", reply)
+                    self.assertIn("RecoverAI", reply)
+                    self.assertIn("RedLine", reply)
             generate.assert_not_called()
         for q in ["Is he good fit for senior applied AI engineer role?",
                   "Is he good fit for applied AI engineer role requiring 5 years?",

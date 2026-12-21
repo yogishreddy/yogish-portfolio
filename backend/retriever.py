@@ -83,6 +83,15 @@ if [(d["id"], d["content"]) for d in documents] != [(d["id"], d["content"]) for 
     raise RuntimeError("Run build_index.py to refresh portfolio embeddings")
 
 
+# Keep the embedded source texts intact for pgvector synchronization.
+# Only current passages are offered to the answer selector.
+indexed_documents = documents
+documents = [{**doc, "content": doc.get("current_content", doc["content"])}
+             for doc in indexed_documents]
+documents.extend(json.loads(Path(__file__).with_name("knowledge").joinpath(
+    "highlights.json").read_text(encoding="utf8")))
+
+
 def similarities(vector):
     # Only use the database if explicitly configured and synchronized.
     url = os.getenv("PORTFOLIO_VECTOR_URL")
@@ -95,7 +104,7 @@ def similarities(vector):
                     (json.dumps(vector),),
                 ).fetchall()
                 if sorted((key, text) for key, text, _ in rows) == sorted(
-                    (d["id"], d["content"]) for d in documents
+                    (d["id"], d["content"]) for d in indexed_documents
                 ):
                     return {key: score for key, _, score in rows}
         except Exception:
@@ -109,7 +118,7 @@ ROLE_EVIDENCE = {
     r"platform|devops": ("ci", "automation", "scale"),
     r"cloud": ("eks", "automation", "migration"),
     r"sre|site reliability": ("ops", "eks", "sre"),
-    r"applied ai|applied artificial intelligence|ai application": ("portfolio", "violet", "shorts"),
+    r"applied ai|applied artificial intelligence|ai application|agentic ai|ai": ("recoverai", "portfolio", "redline"),
     r"ai infrastructure|mlops|ml ops": ("eks", "portfolio", "certs"),
     r"forward[ -]deployed|fde": ("automation", "santha", "portfolio"),
 }

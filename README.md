@@ -25,3 +25,7 @@ The homepage presents one general résumé and leads with enterprise experience.
 ### Recruiter interview checks
 
 From backend run python -m eval.recruiter http://127.0.0.1:8000/chat against a running service. The interview checks 20 prompts including follow-ups, citations and missing information. It is a regression suite, not a prediction of accuracy on new questions. Common screening topics retrieve approved excerpts by ID. Other questions use semantic and keyword search, with Gemini selecting only IDs from retrieved passages. Keep excerpts and role summaries consistent with their parent documents. They are metadata and do not change the embedded text.
+
+### Updating profile highlights
+
+The assistant searches 22 embedded topic documents and five keyword-based records in `backend/knowledge/highlights.json`. For changing facts, `current_content` replaces the indexed passage in answers while preserving its original retrieval vector. Keep topic keywords and excerpts current. When rebuilding with Gemini, promote the current passages to `content`, remove the overrides and refresh the index together. Run the offline tests before publishing.

@@ -1,8 +1,8 @@
 [
   {
     "slug": "Dwarampudi",
-    "title": "DevOps & Platform Engineering",
-    "summary": "Software engineer with 2+ years at Accenture, specializing in Jenkins platform support, AWS build infrastructure and Python automation. Independent projects span AI search, voice and video.",
+    "title": "AI Engineer | Applied AI & Agentic Systems",
+    "summary": "Software engineer with 2+ years supporting CI/CD at Accenture. Independent AI projects cover payment recovery, cited search and voice coordination.",
     "order": [
       "ci",
       "python",
@@ -11,9 +11,9 @@
       "migration"
     ],
     "projects": [
+      "recoverai",
       "portfolio",
-      "shorts",
-      "violet"
+      "redline"
     ]
   },
   {
@@ -52,8 +52,8 @@
   },
   {
     "slug": "applied-ai",
-    "title": "Applied AI Engineering",
-    "summary": "Software engineer with 2+ years at Accenture and independent experience building retrieval systems, voice assistants and automated video pipelines with Python and Gemini.",
+    "title": "AI Engineer | Applied AI & Agentic Systems",
+    "summary": "Software engineer with 2+ years supporting CI/CD at Accenture. Independent AI projects cover payment recovery, cited search and voice coordination.",
     "order": [
       "python",
       "ci",
@@ -62,9 +62,9 @@
       "access"
     ],
     "projects": [
+      "recoverai",
       "portfolio",
-      "violet",
-      "shorts"
+      "redline"
     ]
   },
   {
@@ -79,9 +79,9 @@
       "migration"
     ],
     "projects": [
+      "recoverai",
       "portfolio",
-      "shorts",
-      "sre"
+      "shorts"
     ]
   },
   {
