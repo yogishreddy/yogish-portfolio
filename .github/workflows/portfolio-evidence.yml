@@ -1,0 +1,28 @@
+name: Portfolio evidence checks
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/portfolio-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Python syntax
+        run: python3 -S -m compileall -q -l . eval
+      - name: Check corpus, citation stream and failure behavior
+        run: python3 -S -m unittest test_offline
+      - name: Evaluate offline answers and keyword retrieval
+        run: python3 -S -m eval.offline
