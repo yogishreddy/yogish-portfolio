@@ -7,7 +7,7 @@ Run these from the backend directory. Python 3.10 or newer is recommended. The f
     python -S -m eval.offline
     python -m unittest discover
 
-The pull request and manual workflow runs the first three checks after checkout. It has read-only repository access and no package installation or model configuration. The HTTP adapter and recruiter suite run locally with the last command. Importing test_ollama no longer posts to localhost. Running it as a script, eval.recruiter or eval.eval_retriever is a separate live operation and can trigger model requests.
+Run the first three checks after checkout. They require no package installation or model configuration. The automated workflow remains local pending GitHub workflow permissions. The HTTP adapter and recruiter suite run locally with the last command. Importing test_ollama no longer posts to localhost. Running it as a script, eval.recruiter or eval.eval_retriever is a separate live operation and can trigger model requests.
 
 ## What is measured
 

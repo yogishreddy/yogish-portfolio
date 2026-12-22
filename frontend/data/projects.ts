@@ -1,5 +1,3 @@
-import { github } from "./profile";
-
 export const projects = [
   {
     "id": "recoverai",
