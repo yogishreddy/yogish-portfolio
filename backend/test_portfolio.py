@@ -55,6 +55,18 @@ class PortfolioTests(unittest.TestCase):
             generate.return_value.text = '["invented answer"]'
             self.assertEqual(self.answer("What is his salary at Accenture?"), main.UNKNOWN)
 
+    def test_named_highlights_survive_semantic_competition(self, embed):
+        embed.side_effect = None
+        scores = {doc["id"]: 0.90 for doc in retriever.indexed_documents}
+        with patch.object(retriever, "similarities", return_value=scores):
+            for name, key in [("RecoverAI", "recoverai"), ("RedLine", "redline"),
+                              ("Paytm Khata", "khata"), ("MCP Security Gateway", "mcp")]:
+                with self.subTest(name=name):
+                    results = retriever.retrieve(f"Which tools power {name.lower()}?", top_k=6)
+                    self.assertEqual(results[0]["id"], key)
+            results = retriever.retrieve("Explain redlined documents", top_k=6)
+            self.assertNotIn("redline", [doc["id"] for doc in results])
+
     def test_index(self, _):
         self.assertEqual(len(retriever.indexed_documents), 22)
         self.assertEqual(len({doc["id"] for doc in retriever.documents}), 27)

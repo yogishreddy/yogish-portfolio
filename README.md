@@ -29,3 +29,8 @@ From backend run python -m eval.recruiter http://127.0.0.1:8000/chat against a r
 ### Updating profile highlights
 
 The assistant searches 22 embedded topic documents and five keyword-based records in `backend/knowledge/highlights.json`. For changing facts, `current_content` replaces the indexed passage in answers while preserving its original retrieval vector. Keep topic keywords and excerpts current. When rebuilding with Gemini, promote the current passages to `content`, remove the overrides and refresh the index together. Run the offline tests before publishing.
+
+### Offline retrieval dashboard
+
+From `backend`, run `python -m eval.offline_report > retrieval.html` and open the HTML locally. No API key is needed.
+The report exits with a nonzero status for missing expected sources in the top three, unrelated prompts returning results, or named projects losing first place under simulated competition. Keyword hit at one is informational. The existing live evaluation remains separate.

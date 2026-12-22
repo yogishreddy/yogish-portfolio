@@ -179,4 +179,13 @@ def retrieve(query, top_k=3):
         if hits or similarity >= 0.70:
             results.append({**doc, "similarity": similarity,
                             "score": bonus + similarity + min(hits, 3) * 0.15})
-    return sorted(results, key=lambda d: d["score"], reverse=True)[:top_k]
+
+    # A named project can lack an embedding. Keep it in the candidate set
+    # without changing cosine scores or overriding explicit role evidence.
+    def rank(doc):
+        named = doc["category"] == "project" and bool(re.search(
+            r"(?<!\w)" + re.escape(doc["title"]) + r"(?!\w)", query, re.I
+        ))
+        return doc["id"] in preferred, named, doc["score"]
+
+    return sorted(results, key=rank, reverse=True)[:top_k]
