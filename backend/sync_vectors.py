@@ -8,6 +8,8 @@ import psycopg
 
 if __name__ == "__main__":
     data = json.loads(Path(__file__).with_name("knowledge").joinpath("index.json").read_text(encoding="utf8"))
+    if any(row["embedding"] is None for row in data):
+        raise RuntimeError("Run a full build_index.py before syncing vectors")
     with psycopg.connect(os.environ["PORTFOLIO_VECTOR_URL"]) as conn:
         conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
         conn.execute("""CREATE TABLE IF NOT EXISTS portfolio_documents (

@@ -1,43 +1,41 @@
 import re
-import os
 
-from dotenv import load_dotenv
-from google import genai
-
-
-load_dotenv()
-
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-if not GEMINI_API_KEY:
-    raise RuntimeError("GEMINI_API_KEY is not configured")
-
-
-client = genai.Client(api_key=GEMINI_API_KEY)
-
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+import provider
+from screening import project_ids
 
 
 def rewrite_query(question, history):
 
-    # Only resolve short status follow-ups against an unambiguous prior user topic.
-    if re.fullmatch(r"(?:is (?:it|that|this) (?:live|deployed|complete|done)|has it shipped)(?: yet)?[?.!]*",
-                    question.strip(), re.I):
+    # Resolve only narrow follow-ups against the most recent user turn.
+    # Never infer the topic from the assistant's own suggestions.
+    if re.fullmatch(
+        r"(?:is (?:it|that|this) (?:live|deployed|complete|done)|has it shipped|"
+        r"does it (?:move real money|make real calls|use real payments|send messages))"
+        r"(?: yet)?[?.!]*", question.strip(), re.I
+    ):
         previous = next((m["content"] for m in reversed(history) if m["role"] == "user"), "")
-        if (re.search(r"\b(?:jenkins|sre)\b.*\b(?:agent|analyzer|prototype)\b", previous, re.I)
-                and not re.search(r"\b(?:violet|shorts|portfolio|santha)\b", previous, re.I)):
+        projects = project_ids(previous)
+        sre = re.search(r"\b(?:jenkins|sre)\b.*\b(?:agent|analyzer|prototype)\b", previous, re.I)
+        if len(projects) + bool(sre) != 1:
+            return ""
+        if question.strip().lower().startswith("does"):
+            subject = projects[0] if projects else None
+            if "calls" in question.lower():
+                relevant = {"redline"}
+            elif "messages" in question.lower():
+                relevant = {"recoverai"}
+            else:
+                relevant = {"recoverai", "khata"}
+            if subject not in relevant:
+                return ""
+        if sre:
             return "Is the Jenkins analysis agent deployed?"
-    if history:
-        history_text = "\n".join(
-        [
-            f"{message['role']}: {message['content']}"
-            for message in history
-        ])
-    
-    else:
-        history_text = "No previous conversation."
-    
+        names = {"mcp": "MCP gateway", "portfolio": "portfolio agent", "shorts": "daily shorts"}
+        return f"{names.get(projects[0], projects[0])} {question}"
+
+    history_text = "\n".join(
+        f"{message['role']}: {message['content']}" for message in history
+    ) or "No previous conversation."
 
     prompt = f"""
 You are a query rewriting component for a portfolio AI assistant.
@@ -88,8 +86,7 @@ Current question:
 Return ONLY the rewritten search query.
 """
 
-    response = client.models.generate_content(
-        model=GEMINI_MODEL,
+    response = provider.generate(
         contents=prompt,
     )
 

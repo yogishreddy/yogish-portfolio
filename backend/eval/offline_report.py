@@ -1,11 +1,9 @@
 """Generate a self-contained retrieval report without any provider or database calls."""
 from html import escape
 import json
-import os
 from pathlib import Path
 from unittest.mock import patch
 
-os.environ.setdefault("GEMINI_API_KEY", "offline-evaluation")
 import retriever
 
 

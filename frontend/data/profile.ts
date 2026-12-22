@@ -1,8 +1,8 @@
 export const github = "https://github.com/yogishreddy";
 export const email = "yogishreddy2002@gmail.com";
 export const certifications = [
-  ["Claude Certified Developer – Foundations", "December 2026"],
-  ["Google Cloud Partner Specialist · Gemini Agent Development Challenge Lab Fast Track", "November 2026"],
+  ["Claude Certified Developer - Foundations · Anthropic", "December 2026"],
+  ["Certified Partner Specialist: Gemini Agent Development · Google Cloud", "November 2026"],
   [
     "Google Cloud Certified – Professional Machine Learning Engineer",
     "May 2025",

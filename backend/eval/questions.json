@@ -32,7 +32,7 @@
   {
     "question": "Does he use Terraform in production?",
     "expected_documents": [
-      "labs"
+      "production"
     ]
   },
   {
@@ -42,7 +42,7 @@
     ]
   },
   {
-    "question": "What did he do with Ansible?",
+    "question": "What is his experience with CloudWatch metrics?",
     "expected_documents": [
       "production"
     ]

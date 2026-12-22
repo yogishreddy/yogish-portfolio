@@ -5,30 +5,9 @@ import math
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+import provider
 
 
-
-
-load_dotenv()
-
-
-# --------------------------------------------------
-# Gemini configuration
-# --------------------------------------------------
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-if not GEMINI_API_KEY:
-    raise RuntimeError("GEMINI_API_KEY is not configured")
-
-
-client = genai.Client(api_key=GEMINI_API_KEY)
-
-
-# --------------------------------------------------
 # Load knowledge index
 # --------------------------------------------------
 
@@ -66,20 +45,17 @@ def cosine_similarity(vector_a, vector_b):
 
 def embed_query(query):
 
-    result = client.models.embed_content(
-        model="gemini-embedding-2",
-        contents=query,
-        config=types.EmbedContentConfig(
-            output_dimensionality=768
-        ),
-    )
-
-    return result.embeddings[0].values
+    return provider.embed(query)
 
 
-# --------------------------------------------------
 documents = json.loads(Path(__file__).with_name("knowledge").joinpath("documents.json").read_text(encoding="utf8"))
-if [(d["id"], d["content"]) for d in documents] != [(d["id"], d["content"]) for d in index]:
+
+
+def identity(doc):
+    return (doc["id"], doc["title"], doc["category"], doc["content"])
+
+
+if list(map(identity, documents)) != list(map(identity, index)):
     raise RuntimeError("Run build_index.py to refresh portfolio embeddings")
 
 
@@ -92,24 +68,39 @@ documents.extend(json.loads(Path(__file__).with_name("knowledge").joinpath(
     "highlights.json").read_text(encoding="utf8")))
 
 
+def valid_vector(vector):
+    return (isinstance(vector, list) and len(vector) == 768
+            and all(type(x) in (int, float) and math.isfinite(x) for x in vector)
+            and any(vector))
+
+
+if any(row["embedding"] is not None and not valid_vector(row["embedding"]) for row in index):
+    raise RuntimeError("Invalid portfolio vector")
+
+
 def similarities(vector):
+    if not valid_vector(vector):
+        raise ValueError("Invalid query vector")
     # Only use the database if explicitly configured and synchronized.
     url = os.getenv("PORTFOLIO_VECTOR_URL")
     if url:
         try:
             import psycopg
-            with psycopg.connect(url, connect_timeout=4) as conn:
+            with psycopg.connect(url, connect_timeout=4, options="-c statement_timeout=4000") as conn:
                 rows = conn.execute(
                     "SELECT id, content, 1 - (embedding <=> %s::vector) FROM portfolio_documents",
                     (json.dumps(vector),),
                 ).fetchall()
-                if sorted((key, text) for key, text, _ in rows) == sorted(
+                if all(score is not None and math.isfinite(score) for _, _, score in rows) and sorted(
+                    (key, text) for key, text, _ in rows
+                ) == sorted(
                     (d["id"], d["content"]) for d in indexed_documents
                 ):
                     return {key: score for key, _, score in rows}
+            logging.warning("Vector store out of sync, using bundled cosine index")
         except Exception:
-            logging.warning("Using bundled cosine index")
-    return {d["id"]: cosine_similarity(vector, d["embedding"]) for d in index}
+            logging.warning("Vector store unavailable, using bundled cosine index")
+    return {d["id"]: cosine_similarity(vector, d["embedding"]) for d in index if d["embedding"] is not None}
 
 
 # Role overviews retrieve complementary evidence. Specific factual questions
@@ -179,13 +170,12 @@ def retrieve(query, top_k=3):
         if hits or similarity >= 0.70:
             results.append({**doc, "similarity": similarity,
                             "score": bonus + similarity + min(hits, 3) * 0.15})
-
     # A named project can lack an embedding. Keep it in the candidate set
     # without changing cosine scores or overriding explicit role evidence.
     def rank(doc):
         named = doc["category"] == "project" and bool(re.search(
             r"(?<!\w)" + re.escape(doc["title"]) + r"(?!\w)", query, re.I
         ))
-        return doc["id"] in preferred, named, doc["score"]
+        return doc["id"] in preferred, named, doc["score"], doc["id"] != "projects"
 
     return sorted(results, key=rank, reverse=True)[:top_k]

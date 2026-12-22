@@ -71,7 +71,7 @@ export default function Home() {
             </h1>
             <p className="role">AI Engineer · Applied AI &amp; Cloud</p>
             <p className="tag">
-              I build AI agents for payment recovery, search and voice coordination.
+              I build AI applications for payment recovery and search, and contribute to voice coordination tools.
               At Accenture, I automate CI/CD operations with Python and support
               Jenkins on AWS.
             </p>
@@ -95,10 +95,11 @@ export default function Home() {
                 >
                   <path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5" />
                 </svg>
-                Download Resume
+                Applied AI résumé
               </a>
             </div>
             <div className="social">
+              <a href="/Yogish-Reddy-platform.pdf" download>DevOps résumé ↓</a>
               <a href="#experience">Experience</a>
               <a href={github}>GitHub</a>
               <a href="https://linkedin.com/in/yogishreddy">LinkedIn</a>
@@ -148,8 +149,7 @@ export default function Home() {
               AniList API and AWS.
             </p>
             <p>
-              Earlier work includes an Enterprise Task Management System (.NET
-              Core Web API, SQL Server/MySQL, JWT, React, EC2), an AWS
+              Earlier work includes an AWS
               Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year
               project on wireless sensor network routing using Grey Wolf
               Optimization and a college student portal.
@@ -199,7 +199,7 @@ export default function Home() {
           ))}
         </section>
         <section id="education">
-          <Heading index={4}>Certifications &amp; education</Heading>
+          <Heading index={4}>Credentials &amp; education</Heading>
           {certifications.map(([name, date]) => (
             <div className="line credential" key={name}>
               {name}
@@ -274,8 +274,12 @@ function Project({ project, featured = false }: { project: ProjectData; featured
       </div>
       {featured && "proof" in project && <div className="proof">{project.proof}</div>}
       <div className="actions">
-        {demo && <a className="demo-link" href={demo}>{demo === "#assistant" ? "Ask the agent" : "Live demo"}</a>}
-        {repo && <a href={repo}>GitHub</a>}
+        {demo && (
+          <a className="demo-link" href={demo}>
+            {demo === "#assistant" ? "Ask the agent" : id === "redline" ? "Run simulation" : "Try demo"}
+          </a>
+        )}
+        {repo && <a href={repo} aria-label={`GitHub for ${name}`}>GitHub</a>}
       </div>
     </article>
   );

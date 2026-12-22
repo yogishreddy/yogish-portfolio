@@ -1,16 +1,22 @@
 import json
 from pathlib import Path
 import os
-os.environ.setdefault("GEMINI_API_KEY", "offline-test")
 import unittest
 from unittest.mock import patch
 
 import main
+import provider
 import retriever
 
 
 @patch("retriever.embed_query", side_effect=RuntimeError)
 class PortfolioTests(unittest.TestCase):
+    def setUp(self):
+        guard = patch.object(provider, "client", side_effect=AssertionError("offline test"))
+        guard.start()
+        self.addCleanup(guard.stop)
+
+
     def answer(self, question):
         events = [json.loads(e) for e in main.events(main.ChatRequest(message=question))]
         self.assertEqual(events[-1]["type"], "done")
@@ -24,7 +30,7 @@ class PortfolioTests(unittest.TestCase):
     def test_current_highlights(self, _):
         for question, term in [
             ("How does RecoverAI work?", "LangGraph"),
-            ("What is RedLine?", "141 automated tests"),
+            ("What is RedLine?", "existing workflow"),
             ("Which hackathons did Yogish attend?", "Paisa Vasool"),
             ("What certifications does Yogish have?", "Claude Certified"),
             ("What experience is relevant to Agentic AI?", "RedLine"),
@@ -46,12 +52,27 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn(doc["title"], overview)
                 self.assertIn(doc["id"], [d["id"] for d in retriever.retrieve(doc["title"])])
 
+    def test_project_boundaries(self, embed):
+        for question, terms in [
+            ("Who built RedLine?", ("existing workflow", "Yogish added", "makes no calls")),
+            ("Does RecoverAI move money?", ("Test Mode", "simulated")),
+            ("Is Paytm Khata live?", ("simulated", "no live Paytm")),
+            ("What is the MCP Security Gateway?", ("local prototype", "sandbox")),
+            ("Tell me about Violet", ("optional", "Kokoro")),
+            ("Does Daily Shorts publish?", ("does not verify", "publishing")),
+        ]:
+            answer = self.answer(question)
+            for term in terms:
+                self.assertIn(term, answer)
+            self.assertIn("[1]", answer)
+        embed.assert_not_called()
+
     def test_privacy(self, embed):
         self.assertEqual(self.answer("Give me Accenture client names"), main.UNKNOWN)
         embed.assert_not_called()
 
     def test_no_unverified_text(self, _):
-        with patch.object(main.client.models, "generate_content") as generate:
+        with patch.object(provider, "generate") as generate:
             generate.return_value.text = '["invented answer"]'
             self.assertEqual(self.answer("What is his salary at Accenture?"), main.UNKNOWN)
 
@@ -68,9 +89,18 @@ class PortfolioTests(unittest.TestCase):
             self.assertNotIn("redline", [doc["id"] for doc in results])
 
     def test_index(self, _):
-        self.assertEqual(len(retriever.indexed_documents), 22)
-        self.assertEqual(len({doc["id"] for doc in retriever.documents}), 27)
-        self.assertTrue(all(len(row["embedding"]) == 768 for row in retriever.index))
+        self.assertEqual(len(retriever.documents), 27)
+        for row in retriever.index:
+            if row["embedding"] is None:
+                self.assertTrue(row["category"] == "project" or row["id"] in {"labs", "production"})
+            else:
+                self.assertEqual(len(row["embedding"]), 768)
+
+    def test_partial_index(self, _):
+        with patch.dict(os.environ, {"PORTFOLIO_VECTOR_URL": ""}):
+            scores = retriever.similarities([1.0] * 768)
+        self.assertIn("profile", scores)
+        self.assertEqual(set(scores), {row["id"] for row in retriever.index if row["embedding"]})
 
     def test_keywords(self, _):
         for q in json.loads(Path("eval/questions.json").read_text(encoding="utf8")):
@@ -97,7 +127,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertFalse(retriever.role_evidence("Did he run MLOps in production?"))
 
     def test_applied_ai_fit_variations(self, _):
-        with patch.object(main.client.models, "generate_content") as generate:
+        with patch.object(provider, "generate") as generate:
             for question in [
                 "is he good fit for applied ai engineer role",
                 "Would he be a good match for an Applied AI position?",
@@ -121,7 +151,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_recruiter_interview(self, _):
         from eval.recruiter import SCREENS
-        with patch.object(main.client.models, "generate_content", side_effect=AssertionError):
+        with patch.object(provider, "generate", side_effect=AssertionError):
             for screen in SCREENS:
                 history = []
                 for question, terms in screen:
@@ -149,7 +179,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_semantic_passages_only_from_retrieval(self, _):
         doc = next(d for d in retriever.documents if d["id"] == "eks")
-        with patch.object(main.client.models, "generate_content") as generate:
+        with patch.object(provider, "generate") as generate:
             generate.return_value.text = '["eks.scope","eks","fake","profile.pitch"]'
             result = main.select_sources({"original":"What was his responsibility?"}, [doc])
             self.assertEqual(len(result), 1)
@@ -167,3 +197,19 @@ class PortfolioTests(unittest.TestCase):
             with self.subTest(query=query):
                 self.assertEqual(retriever.retrieve(query)[0]["id"], doc)
         self.assertIn("not documented", self.answer("Which plugins did he replace personally?"))
+
+    def test_http_contract(self, _):
+        from fastapi.testclient import TestClient
+
+        with TestClient(main.app) as client:
+            result = client.post("/chat", json={"message": "Who built RedLine?"})
+            self.assertEqual(result.status_code, 200)
+            self.assertIn("application/x-ndjson", result.headers["content-type"])
+            events = [json.loads(line) for line in result.text.splitlines()]
+            self.assertEqual(events[0]["sources"][0]["title"], "RedLine")
+            self.assertEqual(events[-1]["type"], "done")
+            payload = {"message": "Is it live?", "history": [{"role":"user", "content":"RedLine"}] * 11}
+            self.assertEqual(client.post("/chat", json=payload).status_code, 422)
+            health = client.get("/health").json()
+            self.assertEqual(health["documents"], len(retriever.documents))
+            self.assertEqual(health["keyword_only"], len(retriever.documents) - sum(r["embedding"] is not None for r in retriever.index))

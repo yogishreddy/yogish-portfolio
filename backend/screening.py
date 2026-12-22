@@ -2,6 +2,22 @@
 import re
 
 
+PROJECTS = {
+    r"recover ?ai|razorpay": "recoverai",
+    r"paytm|khata": "khata",
+    r"red ?line": "redline",
+    r"mcp|security gateway": "mcp",
+    r"violet": "violet",
+    r"daily shorts": "shorts",
+    r"portfolio (?:agent|assistant)": "portfolio",
+}
+
+
+def project_ids(question):
+    text = question.casefold().replace("-", " ")
+    return [key for pattern, key in PROJECTS.items() if re.search(r"\b(?:" + pattern + r")\b", text)]
+
+
 def screening_fields(question):
     q = " ".join(question.casefold().replace("-", " ").split()).strip(" ?!.")
     def mentions(pattern):
@@ -10,16 +26,13 @@ def screening_fields(question):
     # Do not let a known topic turn a request for a missing fact into a positive answer.
     if mentions(r"salary|ctc|notice period|compensation|relocation|visa|mttr|outage|percentage|savings|ignore .{0,20}instructions"):
         return []
+    if mentions(r"revenue|profits?|adoption|(?:paying|active|monthly|daily) users|user count|"
+                r"how many (?:[a-z]+ )?users|conversion rate|recovery rate|ansible"):
+        return []
     if re.fullmatch(r"(?:which |what )?hackathons?(?: (?:did yogish attend|has yogish attended))?", q):
         return [("events", "content")]
     if q in {"what certifications does yogish have", "certifications", "certificates", "certs"}:
         return [("certs", "content")]
-    if q in {"what has yogish built with ai", "projects", "top projects", "featured projects"}:
-        return [("projects", "content")]
-    for name, key in (("recoverai", "recoverai"), ("redline", "redline"),
-                      ("mcp security gateway", "mcp"), ("paytm khata", "khata")):
-        if q in {name, f"how does {name} work", f"what is {name}", f"tell me about {name}"}:
-            return [(key, "content")]
     if q in {"cv", "resume", "résumé", "his resume", "contact details", "how can i contact him"}:
         return [("contact", "resume")]
     if mentions(r"résumé|resume|cv") and mentions(r"download|link|share|send|reach|contact|get|find|where|show"):
@@ -33,11 +46,16 @@ def screening_fields(question):
             return [("profile", "seniority"), ("ops", "role_summary"), ("eks", "role_summary")]
         return [("profile", "seniority")]
     if mentions(r"terraform") and mentions(r"production|professionally|work|experience|accenture|used"):
-        return [("labs", "iac")]
+        return [("production", "iac")]
     if mentions(r"ml|machine learning|mlops|models?|llms?") and mentions(r"production|serving|deployed|operated") and not mentions(r"certified|certifications?"):
         return [("ai", "ml"), ("portfolio", "example")]
     if mentions(r"ai (?:apps?|applications?|projects?)|rag|violet|daily shorts") and mentions(r"accenture|on the job|professional work"):
         return [("profile", "boundary"), ("projects", "content")]
+    if q in {"what has yogish built with ai", "what did yogish build with ai", "ai projects", "projects", "featured projects", "top projects"}:
+        return [("projects", "content")]
+    matches = [(key, "content") for key in project_ids(q)]
+    if matches:
+        return matches
     if mentions(r"jenkins|sre") and mentions(r"log analysis|log analyzer|analysis agent|ai agent|prototype"):
         return [("sre", "status" if mentions(r"live|deployed|status|completed?") else "content")]
     if mentions(r"plugins?") and mentions(r"personally|himself|which|names?|replaced?|unsupported"):

@@ -5,31 +5,31 @@ export const projects = [
     "id": "recoverai",
     "proof": "4 interactive payment scenarios",
     "title": "RecoverAI · Payment recovery agent",
-    "status": "Razorpay test mode",
-    "summary": "A LangGraph agent checks whether a payment cleared while it was deciding to retry. If the bank status is unclear, it waits.",
-    "design": "I built a LangGraph workflow that verifies signed webhooks, filters duplicates and checks payment status again under a database lock. When a debit is uncertain, the agent must wait.",
+    "status": "Razorpay Test Mode",
+    "summary": "When a bank timeout leaves a debit uncertain, the agent waits. Demo payments and outreach are simulated. No money moves or WhatsApp messages go out.",
+    "design": "I built a LangGraph workflow that verifies signed webhooks, filters duplicates and rechecks payment status under a database lock before suggesting a retry. If the model fails, the workflow falls back to rules.",
     "stack": "Python · FastAPI · LangGraph · Gemini · PostgreSQL",
     "repo": "https://github.com/yogishreddy/recoverai",
     "demo": "https://recoverai-7a88.onrender.com/"
   },
   {
     "id": "portfolio",
-    "proof": "20-prompt recruiter regression suite",
+    "proof": "26/26 offline regression cases",
     "title": "AI Portfolio Agent · Cited answers",
-    "status": "Live on this page",
-    "summary": "Ask a follow-up about my work. The assistant retrieves supporting passages and shows numbered citations for each answer.",
-    "design": "I combined keyword search with 768-dimensional Gemini embeddings. The model selects source IDs and FastAPI streams verified passages. A 20-prompt regression suite checks recruiter questions and follow-ups.",
-    "stack": "Next.js · FastAPI · Gemini · pgvector",
+    "status": "Working MVP · In development",
+    "summary": "Ask follow-up questions about my work and check the cited passages. AI-assisted improvements included follow-up handling, retrieval ranking and failure checks.",
+    "design": "FastAPI combines keyword search with 768-dimensional Gemini embeddings where available. The model selects source IDs and the server streams cited passages. With model calls disabled, results improved from 20/26 to 26/26 on fixed cases covering citations, follow-ups and missing evidence. These checks do not measure live accuracy.",
+    "stack": "Next.js · FastAPI · Gemini · Optional pgvector",
     "repo": "https://github.com/yogishreddy/yogish-portfolio",
     "demo": "#assistant"
   },
   {
     "id": "redline",
-    "proof": "141 automated tests · 14 test calls",
-    "title": "RedLine · Blood and platelet coordination",
-    "status": "Voice prototype · 8 demo scenarios",
-    "summary": "When a donor cancels, RedLine releases the booking and contacts a backup. The Bengaluru prototype handles single-donor and random-donor platelets.",
-    "design": "After a voice agent guessed missing answers, I enforced three ordered screening steps. The workflow requires centre confirmation before closing a case. Validation included 141 automated tests and 14 controlled calls.",
+    "proof": "Guided browser simulation",
+    "title": "RedLine · Platelet donor coordination",
+    "status": "Team prototype · Fictional cases",
+    "summary": "I added a guided simulation to an existing workflow. Scripted conversations show how a backup donor is booked after a cancellation. The public demo makes no calls.",
+    "design": "I added a protected operator mode for consent-based testing with a single phone number. The browser simulation runs separately and shows alternate outcomes for Bengaluru platelet requests. It is not a clinical service.",
     "stack": "Python · FastAPI · Bolna · SQLite",
     "repo": "https://github.com/yogishreddy/RedLine",
     "demo": "https://redline-ai.onrender.com/"
@@ -45,44 +45,42 @@ export const projects = [
   },
   {
     id: "shorts",
-    title: "Daily Shorts — Automated Video Production Pipeline",
-    status: "Completed",
-    summary: "Turns trending topics into narrated, captioned short videos.",
+    title: "Daily Shorts · Video production pipeline",
+    status: "In development · Private repository",
+    summary:
+      "I connected topic discovery, scripting and narration to an FFmpeg video pipeline.",
     design:
-      "Python orchestrates trend discovery, Gemini scripting, Edge-TTS narration and Wan 2.1 clip generation. FFmpeg assembles the edit. Automated checks flag black or frozen frames. The pipeline has 21 passing tests.",
-    repo: github + "/daily-shorts-bot",
-    stack: "Python · GitHub Actions · Gemini API · Edge-TTS · FFmpeg · Wan 2.1",
+      "An assembly test checks the output duration and samples scene colours to catch repeated frames in test footage. It doesn’t verify daily uploads or the quality of generated clips.",
+    stack: "Python · GitHub Actions · Edge-TTS · FFmpeg",
   },
   {
     "id": "khata",
     "title": "Paytm Khata · Voice ledger",
     "status": "Hackathon finalist · Bengaluru",
-    "summary": "A shopkeeper can split a payment between new purchases and previous dues in Telugu, Hindi or English.",
-    "design": "I built this with Bobby Nandigam on BoliLedger. The merchant confirms each entry before posting. The collections agent can suggest follow-ups but cannot change the ledger.",
+    "summary": "A merchant reviews how a simulated receipt splits between a purchase and old dues. Use fictional data only. There is no live Paytm connection.",
+    "design": "I worked on voice entry and merchant review with Bobby Nandigam on BoliLedger. The merchant confirms the projected balance before both entries post together. End-to-end voice accuracy is unverified. Demo codes are visible.",
     "stack": "Node.js · PostgreSQL · Python · PWA",
     "repo": "https://github.com/yogishreddy/Paytm-Khata",
     "demo": "https://paytm-khata.onrender.com/"
   },
   {
     id: "violet",
-    title: "Violet — Desktop Voice Assistant with a 3D Avatar",
-    status: "Completed",
+    title: "Violet · Windows voice assistant",
+    status: "Desktop prototype",
     summary:
-      "Speak to an animated avatar and hear its replies in real time on your desktop.",
+      "I built a Windows assistant that accepts speech or typed commands. It asks for approval before switching windows or clicking a named button.",
     design:
-      "Rust exposes system commands to React through Tauri IPC. Three-VRM renders the avatar while Groq Whisper transcribes speech. Gemini generates replies and local Kokoro-82M handles speech synthesis to keep conversations responsive.",
-    stack:
-      "Rust · Tauri · React · TypeScript · Three-VRM · Groq Whisper · Gemini API · Kokoro-82M",
+      "The default voice path uses local Whisper, Qwen and Kokoro. Gemini and Groq are optional cloud modes. Windows controls require the desktop build.",
+    stack: "Rust · Tauri · React · TypeScript",
   },
   {
     id: "sre",
     title: "Jenkins Build Failure Analysis Agent",
-    status: "In development",
+    status: "In development · Agent planned",
     summary:
-      "A prototype designed to trace failures to specific lines in Jenkins logs.",
+      "I set up local Jenkins builds and experimented with Docker images and SonarQube. The analysis agent is still at the design stage.",
     design:
-      "The proposed workflow would classify failures, cite log lines supporting each root-cause hypothesis and route suggested remediation to a human for approval.",
-    stack:
-      "Planned stack · Python · LangGraph · FastAPI · Gemini API · Docker · Jenkins · SonarQube",
+      "I plan to classify failures, cite log lines for each suspected cause and ask a person to review suggested fixes.",
+    stack: "Planned stack · Python · LangGraph · FastAPI · Gemini",
   },
 ];

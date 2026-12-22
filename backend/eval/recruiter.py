@@ -26,7 +26,7 @@ SCREENS = [
         ("Did he build those AI apps at Accenture?", ["independent", "accenture"]),
     ],
     [
-        ("Has he used Terraform in production?", ["terraform", "learning"]),
+        ("Has he used Terraform in production?", ["terraform", "accenture", "not documented"]),
         ("Has he operated ML models in production?", ["not documented"]),
     ],
     [

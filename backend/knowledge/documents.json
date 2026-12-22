@@ -6,7 +6,7 @@
     "keywords": "who is yogish|about yogish|introduce|background|summary|years of experience|current role|tell me about yourself",
     "content": "Yogish Reddy Dwarampudi is a DevOps & AI Engineer in Bengaluru, Karnataka, India. He joined Accenture on September 30, 2024 as an Associate Software Engineer (2+ years). He started in AWS Data Engineering and moved into CloudBees CI and Jenkins platform engineering. He builds AI applications independently.",
     "excerpts": {
-      "pitch": "Yogish Reddy Dwarampudi is an Associate Software Engineer with 2+ years at Accenture, focused on CloudBees CI and Jenkins platform engineering. His independent projects include RecoverAI, a cited search assistant and RedLine.",
+      "pitch": "Yogish Reddy Dwarampudi is an Associate Software Engineer with 2+ years at Accenture, focused on CloudBees CI and Jenkins platform engineering. His independent projects include RecoverAI and a cited search assistant. He also contributed to RedLine.",
       "tenure": "He joined Accenture on September 30, 2024 as an Associate Software Engineer. He moved from AWS Data Engineering to CloudBees CI and Jenkins platform engineering.",
       "seniority": "His documented experience is 2+ years at Accenture as an Associate Software Engineer. A senior engineering position or leadership of an on-call rotation is not documented.",
       "comparison": "DevOps and platform engineering have the strongest production evidence. Yogish supports Jenkins at Accenture and builds AI applications independently.",
@@ -97,8 +97,11 @@
     "id": "production",
     "category": "skills",
     "title": "Production experience",
-    "keywords": "production skills|enterprise skills|technical skills|aws|ansible|bash|cloud skills|devops skills",
-    "content": "Production tools at Accenture include CloudBees CI, Jenkins, Python, Bash, Ansible and Ansible Tower, GitHub, shared libraries, AWS (EKS, EC2, S3, IAM, SSM, Lambda), Docker, Kubernetes build agents, Linux, Windows Server, Datadog, CyberArk, HashiCorp Vault, Okta, RBAC, Jira and ServiceNow."
+    "keywords": "production skills|enterprise skills|technical skills|aws|terraform|iac|cloudwatch|efs|bash|cloud skills|devops skills",
+    "content": "Production tools at Accenture include CloudBees CI, Jenkins, Python, Bash, Terraform, GitHub, shared libraries, AWS (EKS, EC2, S3, EFS, CloudWatch metrics, IAM, SSM, Lambda), Docker, Kubernetes build agents, Linux, Windows Server, Datadog, CyberArk, HashiCorp Vault, Okta, RBAC, Jira and ServiceNow.",
+    "excerpts": {
+      "iac": "Yogish uses Terraform at Accenture. The scope of his Terraform changes and ownership of production infrastructure are not documented."
+    }
   },
   {
     "id": "ai",
@@ -109,42 +112,41 @@
     "excerpts": {
       "ml": "Operating ML models in production is not documented. His independent AI work uses existing models and APIs for retrieval, speech and video."
     },
-    "current_content": "Yogish’s independent projects use Python, FastAPI, REST APIs, Next.js, React, TypeScript, PostgreSQL, pgvector, Rust, Tauri, Three-VRM, Gemini API, RAG, prompt and citation grounding, Groq Whisper, Kokoro-82M, Wan 2.1, FFmpeg, Edge-TTS, GitHub Actions and Docker Compose. LangGraph powers RecoverAI and is planned for his SRE prototype. These are independent AI projects outside Accenture."
+    "current_content": "Yogish uses Python, FastAPI, REST APIs, Next.js, React, TypeScript, PostgreSQL, RAG, Gemini, Rust, Tauri, Whisper, Kokoro, FFmpeg and GitHub Actions in independent projects. LangGraph powers RecoverAI and is planned for his SRE prototype. These projects are separate from his work at Accenture."
   },
   {
     "id": "projects",
     "category": "project",
-    "title": "Independent project overview",
+    "title": "Personal and team projects",
     "keywords": "projects|built with ai|build with ai|portfolio of work|what has yogish built",
-    "content": "Yogish completed three independent AI projects.\n• Portfolio Q&A Assistant with Source Citations (live)\n• Violet — Desktop Voice Assistant with a 3D Avatar\n• Daily Shorts — Automated Video Production Pipeline\n\nJenkins Build Failure Analysis Agent is in development. Santha — Telugu Voice Assistant for Grocery Shopping was a challenge submission. GraphicCore AI — Anime and Graphic Content Discovery App is a concept.",
-    "current_content": "Yogish’s featured projects are RecoverAI (payment recovery), Portfolio Q&A Assistant with Source Citations (live) and RedLine (platelet coordination prototype).\n• MCP Security Gateway — human review for AI tools\n• Daily Shorts — Automated Video Production Pipeline\n• Paytm Khata — multilingual ledger co-built with Bobby Nandigam\n• Violet — Desktop Voice Assistant with a 3D Avatar\n\nJenkins Build Failure Analysis Agent is in development. Santha — Telugu Voice Assistant for Grocery Shopping was a challenge submission. GraphicCore AI — Anime and Graphic Content Discovery App is a concept."
+    "content": "Yogish’s work outside Accenture includes:\n• RecoverAI — Razorpay Test Mode\n• Paytm Khata — simulated merchant ledger\n• RedLine — guided simulation and operator controls added to an existing workflow\n• MCP Security Gateway — local ticket approval prototype\n• Portfolio Q&A Assistant with Source Citations — evolving MVP\n• Violet — Windows voice assistant prototype\n• Daily Shorts — video pipeline in development\n\nJenkins Build Failure Analysis Agent is in development. Santha — Telugu Voice Assistant for Grocery Shopping was a challenge submission. GraphicCore AI — Anime and Graphic Content Discovery App is a concept."
   },
   {
     "id": "portfolio",
     "category": "project",
     "title": "Portfolio Q&A Assistant with Source Citations",
-    "keywords": "portfolio assistant|portfolio agent|rag|embeddings|chatbot|pgvector|citations|this assistant|how do you work|ai-powered portfolio assistant|portfolio q&a assistant with source citations|portfolio q&a|source citations|portfolio chatbot|making up answers|hallucinations|grounding|citation|how does his portfolio",
-    "content": "Completed and live independent project. Next.js sends questions to FastAPI on Render. Query rewriting, Gemini embeddings, cosine similarity and relevance thresholds retrieve evidence from 22 professional documents. The assistant streams answers with inline citations. It supports PostgreSQL with pgvector and a local index. Demo https://yogishreddyportfolio.onrender.com/ and source https://github.com/yogishreddy/yogish-portfolio.",
-    "role_summary": "Yogish built a live RAG assistant that uses Gemini embeddings to retrieve evidence from 22 documents and cites its sources.",
+    "keywords": "portfolio assistant|portfolio agent|rag|embeddings|chatbot|pgvector|citations|this assistant|how do you work|ai-powered portfolio assistant|portfolio q&a assistant with source citations|portfolio q&a|source citations|portfolio chatbot|making up answers|hallucinations|grounding|citation|how does his portfolio|offline evaluation|regression tests",
+    "content": "The portfolio assistant uses Next.js, FastAPI, keyword search and Gemini embeddings. It rewrites follow-ups and streams cited passages. AI-assisted local changes improved follow-up handling and added timeouts and vector validation. With model calls disabled, 26 of 26 fixed regression cases passed, up from 20. These checks cover citations, missing evidence and follow-ups. They do not measure live accuracy. PostgreSQL with pgvector is optional.",
+    "role_summary": "His portfolio assistant uses Gemini embeddings and keyword search to retrieve evidence and cite its sources.",
     "excerpts": {
-      "example": "His independent projects include a live FastAPI and Next.js assistant that uses Gemini embeddings to retrieve evidence from 22 documents and cite its answers."
+      "example": "His independent projects include a FastAPI and Next.js assistant that retrieves portfolio evidence with Gemini embeddings and keywords and streams cited passages."
     }
   },
   {
     "id": "violet",
     "category": "project",
-    "title": "Violet — Desktop Voice Assistant with a 3D Avatar",
+    "title": "Violet — Windows voice assistant",
     "keywords": "violet|avatar|whisper|kokoro|tauri|rust|voice pipeline|multimodal|violet companion|violet — desktop voice assistant with a 3d avatar|voice assistant|voice application|voice app|speech recognition|desktop assistant",
-    "content": "Completed independent desktop assistant. A Rust/Tauri backend exposes IPC commands to React and TypeScript. Three-VRM renders an interactive 3D avatar. For real-time conversation, Groq Whisper transcribes speech, Gemini generates the reply and local Kokoro-82M synthesizes it.",
-    "role_summary": "For Violet, he connected Groq Whisper, Gemini and local Kokoro-82M speech synthesis for real-time voice conversations."
+    "content": "Yogish built a Rust/Tauri and React prototype for typed commands and speech. It asks for approval before switching windows or clicking a named button. Local defaults are Whisper, Qwen and Kokoro. Gemini and Groq are optional cloud modes. Windows controls require the desktop build.",
+    "role_summary": "For Violet, he combined local Whisper, Qwen and Kokoro with approval prompts for Windows actions."
   },
   {
     "id": "shorts",
     "category": "project",
-    "title": "Daily Shorts — Automated Video Production Pipeline",
-    "keywords": "shorts|ffmpeg|video|wan|captions|edge-tts|21 tests|daily shorts automation|daily shorts — automated video production pipeline",
-    "content": "Completed independent Python and GitHub Actions pipeline. It discovers trends, scripts with Gemini, synthesizes narration with Edge-TTS, generates clips with Wan 2.1 and assembles captioned video with FFmpeg. Quality checks detect black and frozen frames. The project has 21 passing tests. Automated publishing is not documented.",
-    "role_summary": "His Daily Shorts pipeline combines AI scripting, narration and video generation with automated checks for black or frozen frames."
+    "title": "Daily Shorts",
+    "keywords": "shorts|ffmpeg|video|wan|captions|edge-tts|video quality|daily shorts automation|daily shorts — automated video production pipeline",
+    "content": "Yogish connected topic discovery, scripting, narration and FFmpeg video assembly in a private Python project under development. A test checks duration and samples scene colours for repeated frames in synthetic footage. This does not verify scheduled publishing or generated video quality.",
+    "role_summary": "His Daily Shorts pipeline combines scripting, narration and FFmpeg assembly with tests for duration and scene changes."
   },
   {
     "id": "sre",
@@ -176,8 +178,9 @@
     "id": "earlier",
     "category": "academic",
     "title": "Earlier projects",
-    "keywords": "academic|college|grey wolf|serverless|task management|.net|final year",
-    "content": "Earlier projects include an Enterprise Task Management System (.NET Core Web API, SQL Server/MySQL, JWT, React, AWS EC2), an AWS Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year project on wireless sensor network routing using Grey Wolf Optimization and a college student portal."
+    "keywords": "academic|college|grey wolf|serverless|final year",
+    "content": "Earlier projects include an Enterprise Task Management System (.NET Core Web API, SQL Server/MySQL, JWT, React, AWS EC2), an AWS Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year project on wireless sensor network routing using Grey Wolf Optimization and a college student portal.",
+    "current_content": "Earlier projects include an AWS Serverless Data Pipeline (S3, Lambda, Glue, Athena), a final-year project on wireless sensor network routing using Grey Wolf Optimization and a college student portal."
   },
   {
     "id": "education",
@@ -193,17 +196,13 @@
     "keywords": "certifications|certified|certificates|copilot|gcp|google cloud|certs|claude|gemini agent development|adk|vertex ai",
     "content": "Yogish holds Google Cloud Certified – Professional Machine Learning Engineer (May 2025), Google Cloud Certified – Professional Data Engineer (April 2025) and GitHub Copilot Certification.",
     "role_summary": "He is Google Cloud Certified as a Professional Machine Learning Engineer and Professional Data Engineer.",
-    "current_content": "Yogish holds Google Cloud Certified – Professional Machine Learning Engineer (May 2025), Google Cloud Certified – Professional Data Engineer (April 2025) and GitHub Copilot Certification. His latest credentials are Claude Certified Developer – Foundations (December 2026) and Google Cloud Partner Specialist – Gemini Agent Development Challenge Lab Fast Track (November 2026), covering ADK agents on Vertex AI Agent Engine and evaluation."
+    "current_content": "Yogish holds Google Cloud Certified – Professional Machine Learning Engineer (May 2025), Google Cloud Certified – Professional Data Engineer (April 2025) and GitHub Copilot Certification. His other credentials include Claude Certified Developer - Foundations (Anthropic, 21 December 2026) and Certified Partner Specialist: Gemini Agent Development (Google Cloud, 27 November 2026)."
   },
   {
     "id": "labs",
     "category": "learning",
     "title": "Hands-on labs and learning",
-    "keywords": "terraform|learning|roadmap|labs|dockerfile|networking|sonarqube|iac",
-    "content": "Yogish completed Docker labs covering FROM, WORKDIR, COPY, CMD, image builds, tagging, detached containers, port mapping, logs and rebuilds. He containerized a Python HTTP server with /, /health and /about. His learning roadmap covers Kubernetes deployment strategies, Terraform, Docker networking and storage, SonarQube, Jenkins pipelines, AWS EC2/EKS/SSM, Linux administration and AI-powered SRE. Terraform is documented only as learning.",
-    "excerpts": {
-      "iac": "Terraform is part of his cloud toolset at Accenture and his learning roadmap. The scope of infrastructure he provisioned is not documented."
-    },
-    "current_content": "Yogish completed Docker labs covering FROM, WORKDIR, COPY, CMD, image builds, tagging, detached containers, port mapping, logs and rebuilds. He containerized a Python HTTP server with /, /health and /about. His learning roadmap covers Kubernetes deployment strategies, Terraform, Docker networking and storage, SonarQube, Jenkins pipelines, AWS EC2/EKS/SSM, Linux administration and AI-powered SRE. Terraform is also part of his cloud toolset at Accenture."
+    "keywords": "learning|roadmap|labs|dockerfile|networking|sonarqube",
+    "content": "Yogish completed Docker labs covering FROM, WORKDIR, COPY, CMD, image builds, tagging, detached containers, port mapping, logs and rebuilds. He containerized a Python HTTP server with /, /health and /about. His learning roadmap covers Kubernetes deployment strategies, Docker networking and storage, SonarQube, Jenkins pipelines, AWS EC2/EKS/SSM, Linux administration and AI-powered SRE."
   }
 ]
